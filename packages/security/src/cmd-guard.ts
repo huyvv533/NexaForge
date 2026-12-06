@@ -163,7 +163,12 @@ export function unwrapWindowsCmdShim(
     );
   }
 
-  const expandedTarget = rawTarget.replace(/^%~?dp0%?/i, shimDir);
+  const relTarget = rawTarget
+    .replace(/^%~?dp0%?[\\/]?/i, '')
+    .split(/[\\/]+/)
+    .filter((segment) => segment.length > 0)
+    .join(path.sep);
+  const expandedTarget = path.resolve(shimDir, relTarget);
   let scriptRealPath: string;
   try {
     scriptRealPath = stripWindowsExtendedPrefix(fs.realpathSync.native(expandedTarget));
@@ -180,7 +185,7 @@ export function unwrapWindowsCmdShim(
     if (!ex) continue;
     try {
       const exReal = stripWindowsExtendedPrefix(fs.realpathSync.native(ex));
-      if (isContainedPath(exReal, scriptRealPath, 'win32')) {
+      if (isContainedPath(exReal, scriptRealPath, process.platform)) {
         return err(
           makeSecurityError('E_PERMISSION_DENIED', 'Refusing to unwrap shim pointing inside workspace directory'),
         );

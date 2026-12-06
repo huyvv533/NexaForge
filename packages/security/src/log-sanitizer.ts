@@ -37,19 +37,20 @@ export function normalizeDisplayPath(
   opts: { readonly repoRoot?: string; readonly homeDir?: string; readonly platform?: NodeJS.Platform } = {},
 ): string {
   const platform = opts.platform ?? process.platform;
+  const pathMod = platform === 'win32' ? path.win32 : path.posix;
   const clean = stripWindowsExtendedPrefix(filePath);
 
   if (opts.repoRoot) {
     const cleanRepo = stripWindowsExtendedPrefix(opts.repoRoot);
     if (isContainedPath(cleanRepo, clean, platform)) {
-      const rel = path.relative(cleanRepo, clean).replace(/\\/g, '/');
+      const rel = pathMod.relative(cleanRepo, clean).replace(/\\/g, '/');
       return rel.length === 0 ? '.' : rel;
     }
   }
 
   const home = stripWindowsExtendedPrefix(opts.homeDir ?? os.homedir());
   if (home.length > 0 && isContainedPath(home, clean, platform)) {
-    const relHome = path.relative(home, clean).replace(/\\/g, '/');
+    const relHome = pathMod.relative(home, clean).replace(/\\/g, '/');
     return relHome.length === 0 ? '~' : `~/${relHome}`;
   }
 

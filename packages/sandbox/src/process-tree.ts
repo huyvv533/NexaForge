@@ -317,8 +317,21 @@ export async function terminateProcessTree(
     }
   };
 
+  const useSyntheticOverrides =
+    opts?.isAliveOverride !== undefined || opts?.signalOverride !== undefined;
+
+  const isPosixGroupAlive = (): boolean => {
+    try {
+      process.kill(-pid, 0);
+      return true;
+    } catch (error: unknown) {
+      const code = (error as NodeJS.ErrnoException | undefined)?.code;
+      return code === 'EPERM';
+    }
+  };
+
   const waitCheck = async (ms: number): Promise<boolean> => {
-    if (opts?.isAliveOverride) {
+    if (useSyntheticOverrides) {
       const end = Date.now() + Math.max(20, ms);
       while (Date.now() < end) {
         if (!checkAlive(pid)) return true;
@@ -326,7 +339,18 @@ export async function terminateProcessTree(
       }
       return !checkAlive(pid);
     }
-    return waitForProcessExit(pid, child, ms);
+    const deadline = Date.now() + Math.max(50, ms);
+    const rootExited = await waitForProcessExit(pid, child, ms);
+    if (!rootExited) {
+      return false;
+    }
+    while (Date.now() < deadline) {
+      if (!isPosixGroupAlive() && !isProcessAlive(pid)) {
+        return true;
+      }
+      await sleepMs(15);
+    }
+    return !isPosixGroupAlive() && !isProcessAlive(pid);
   };
 
   if (graceful && graceMs > 0) {
@@ -344,7 +368,7 @@ export async function terminateProcessTree(
   }
 
   sendGroupOrPid('SIGKILL');
-  const exitedOnKill = await waitCheck(200);
+  const exitedOnKill = await waitCheck(2_000);
   return {
     terminated: exitedOnKill,
     rootPid: pid,

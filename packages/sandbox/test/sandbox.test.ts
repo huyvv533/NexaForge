@@ -183,9 +183,9 @@ describe('@nexaforge/sandbox — elevation & isolation metadata', () => {
     const liveProbe = await probeContainerRuntime();
     expect(typeof liveProbe.available).toBe('boolean');
 
-    // Exercise real `execProbe` path using `process.execPath` (`node.exe --version` succeeds, `node.exe info ...` fails cleanly)
+    // Exercise real `execProbe` path using `process.execPath` (`node --version` succeeds, `node info ...` fails cleanly)
     const realExeProbe = await probeContainerRuntime({
-      platformOverride: 'win32',
+      platformOverride: process.platform,
       findExecutableOverride: (engine) => (engine === 'docker' ? process.execPath : null),
     });
     expect(realExeProbe.available).toBe(false);

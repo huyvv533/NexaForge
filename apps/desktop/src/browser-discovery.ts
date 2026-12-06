@@ -197,7 +197,7 @@ export function buildBrowserCandidateSpecs(
       { kind: 'chromium', displayName: 'Chromium', target: 'chromium' },
       { kind: 'brave', displayName: 'Brave Browser', target: 'brave-browser' },
     );
-  } else {
+  } else if (platform === 'linux') {
     specs.push(
       { kind: 'chrome', displayName: 'Google Chrome', target: '/usr/bin/google-chrome' },
       { kind: 'chrome', displayName: 'Google Chrome', target: '/usr/bin/google-chrome-stable' },
@@ -207,6 +207,15 @@ export function buildBrowserCandidateSpecs(
       { kind: 'edge', displayName: 'Microsoft Edge', target: '/usr/bin/microsoft-edge' },
       { kind: 'edge', displayName: 'Microsoft Edge', target: '/usr/bin/microsoft-edge-stable' },
       { kind: 'brave', displayName: 'Brave Browser', target: '/usr/bin/brave-browser' },
+      { kind: 'chrome', displayName: 'Google Chrome', target: 'google-chrome' },
+      { kind: 'chrome', displayName: 'Google Chrome', target: 'google-chrome-stable' },
+      { kind: 'chromium', displayName: 'Chromium', target: 'chromium' },
+      { kind: 'chromium', displayName: 'Chromium', target: 'chromium-browser' },
+      { kind: 'edge', displayName: 'Microsoft Edge', target: 'microsoft-edge' },
+      { kind: 'brave', displayName: 'Brave Browser', target: 'brave-browser' },
+    );
+  } else {
+    specs.push(
       { kind: 'chrome', displayName: 'Google Chrome', target: 'google-chrome' },
       { kind: 'chrome', displayName: 'Google Chrome', target: 'google-chrome-stable' },
       { kind: 'chromium', displayName: 'Chromium', target: 'chromium' },

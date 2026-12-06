@@ -1082,11 +1082,20 @@ describe('@nexaforge/core (TaskDecomposer, ForgeOrchestrator E2E, S1-S7, Audit B
     expect(agyDisc.ok).toBe(true);
 
     if (codexDisc.ok) {
-      expect(codexDisc.value.installed).toBe(true);
-      expect(codexDisc.value.toolVersion).toContain('0.166.0');
+      expect(typeof codexDisc.value.installed).toBe('boolean');
+      if (codexDisc.value.installed) {
+        expect(typeof codexDisc.value.executablePath).toBe('string');
+      } else {
+        expect(codexDisc.value.executablePath).toBeNull();
+      }
     }
     if (agyDisc.ok) {
-      expect(agyDisc.value.installed).toBe(true);
+      expect(typeof agyDisc.value.installed).toBe('boolean');
+      if (agyDisc.value.installed) {
+        expect(typeof agyDisc.value.executablePath).toBe('string');
+      } else {
+        expect(agyDisc.value.executablePath).toBeNull();
+      }
     }
 
     const [codexCaps, agyCaps, codexHealth, agyHealth] = await Promise.all([

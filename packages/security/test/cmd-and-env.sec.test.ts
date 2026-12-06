@@ -296,7 +296,8 @@ describe('@nexaforge/security cmd-guard & env-guard (SC-CMD, SC-PROC, SC-ENV)', 
 
     // Invalid/system PIDs are rejected; already-exited and Win32 gentle branches work
     expect((await killProcessTree(0)).ok).toBe(false);
-    expect((await killProcessTree(4)).ok).toBe(false);
+    expect((await killProcessTree(1, { platform: 'linux' })).ok).toBe(false);
+    expect((await killProcessTree(4, { platform: 'win32' })).ok).toBe(false);
     expect((await killProcessTree(99999, { isStillRunning: () => false })).ok).toBe(true);
     if (process.platform === 'win32') {
       expect((await killProcessTree(999999, { force: false, graceMs: 50 })).ok).toBe(true);
