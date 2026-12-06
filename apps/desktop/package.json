@@ -1,0 +1,47 @@
+{
+  "name": "@nexaforge/desktop",
+  "version": "0.1.0",
+  "description": "NexaForge Studio Desktop — Tauri v2 shell configuration and cross-platform loopback Chromium app-mode launcher.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "nexaforge-desktop": "./dist/bin.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src-tauri/tauri.conf.json",
+    "src-tauri/capabilities"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run apps/desktop"
+  },
+  "dependencies": {
+    "@nexaforge/adapter-antigravity": "workspace:*",
+    "@nexaforge/adapter-claude-code": "workspace:*",
+    "@nexaforge/adapter-codex": "workspace:*",
+    "@nexaforge/adapter-cursor": "workspace:*",
+    "@nexaforge/adapter-gemini": "workspace:*",
+    "@nexaforge/adapter-mock": "workspace:*",
+    "@nexaforge/adapter-ollama": "workspace:*",
+    "@nexaforge/adapter-opencode": "workspace:*",
+    "@nexaforge/contracts": "workspace:*",
+    "@nexaforge/core": "workspace:*",
+    "@nexaforge/database": "workspace:*",
+    "@nexaforge/registry": "workspace:*",
+    "@nexaforge/router": "workspace:*",
+    "@nexaforge/sdk": "workspace:*",
+    "@nexaforge/security": "workspace:*",
+    "@nexaforge/workspace": "workspace:*"
+  }
+}

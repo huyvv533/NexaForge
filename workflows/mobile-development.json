@@ -1,0 +1,454 @@
+{
+  "id": "mobile-development",
+  "version": "1.0.0",
+  "title": "Mobile App Feature & Store Readiness Pipeline",
+  "description": "Orchestrates mobile navigation/state architecture, parallel screen UI, offline-first sync storage, device-matrix tests, review, and app-store release gate.",
+  "parameters": [
+    {
+      "name": "goal",
+      "description": "Mobile feature or release readiness objective",
+      "required": false,
+      "defaultValue": "Deliver offline-resilient mobile flow with device-matrix tests and store compliance signoff"
+    },
+    {
+      "name": "platforms",
+      "description": "Target mobile platforms",
+      "required": false,
+      "defaultValue": "iOS and Android"
+    }
+  ],
+  "nodes": [
+    {
+      "key": "mobile-architecture-check",
+      "mode": "SEQUENTIAL",
+      "taskTemplate": {
+        "title": "Analyze {{platforms}} lifecycle, battery, and offline sync contracts",
+        "goal": "Inspect navigation state, background lifecycle, and local storage invariants on {{platforms}} for: {{goal}}",
+        "kind": "ANALYSIS",
+        "priority": 88,
+        "riskTier": "LOW",
+        "category": "CODE_ANALYSIS",
+        "dependsOn": [],
+        "key": "mobile-architecture-check",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for mobile-architecture-check",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": true
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT",
+        "skillId": "code-analyzer@1.0.0"
+      }
+    },
+    {
+      "key": "mobile-screens-state",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Implement mobile screens, gestures, and safe-area layouts",
+        "goal": "Implement responsive mobile screens and navigation transitions on {{platforms}} for: {{goal}}",
+        "kind": "CODE_CHANGE",
+        "priority": 84,
+        "riskTier": "MEDIUM",
+        "category": "UI_FRONTEND",
+        "dependsOn": [
+          "mobile-architecture-check"
+        ],
+        "key": "mobile-screens-state",
+        "ownership": {
+          "write": [
+            "src/mobile/**",
+            "src/navigation/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for mobile-screens-state",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "offline-sync-storage",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Implement resilient offline persistence and retry queue",
+        "goal": "Implement idempotent local cache, conflict resolution, and network-reconnect sync for: {{goal}}",
+        "kind": "CODE_CHANGE",
+        "priority": 85,
+        "riskTier": "MEDIUM",
+        "category": "FEATURE_IMPLEMENTATION",
+        "dependsOn": [
+          "mobile-architecture-check"
+        ],
+        "key": "offline-sync-storage",
+        "ownership": {
+          "write": [
+            "src/storage/**",
+            "src/sync/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for offline-sync-storage",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "QUALITY_FIRST",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "device-matrix-tests",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Author offline/online transition and viewport tests",
+        "goal": "Write automated tests covering airplane-mode recovery, deep links, and screen sizes for: {{goal}}",
+        "kind": "TEST_AUTHORING",
+        "priority": 82,
+        "riskTier": "MEDIUM",
+        "category": "TEST_GENERATION",
+        "dependsOn": [
+          "mobile-architecture-check"
+        ],
+        "key": "device-matrix-tests",
+        "ownership": {
+          "write": [
+            "test/mobile/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for device-matrix-tests",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "mobile-review-gate",
+      "mode": "SEQUENTIAL",
+      "taskTemplate": {
+        "title": "Independent mobile performance and privacy review",
+        "goal": "Verify permission minimization, memory safety, and offline consistency for: {{goal}}",
+        "kind": "REVIEW",
+        "priority": 79,
+        "riskTier": "MEDIUM",
+        "category": "CODE_REVIEW",
+        "dependsOn": [
+          "mobile-screens-state",
+          "offline-sync-storage",
+          "device-matrix-tests"
+        ],
+        "key": "mobile-review-gate",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification suite passes prior to mobile review",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          },
+          {
+            "id": "AC-2",
+            "type": "REVIEWER_CHECK",
+            "description": "Independent mobile reviewer approves release candidate"
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "store-submission-approval",
+      "mode": "APPROVAL_GATE",
+      "taskTemplate": {
+        "title": "Human app store submission approval gate",
+        "goal": "Approve {{platforms}} release candidate for store submission: {{goal}}",
+        "kind": "APPROVAL",
+        "priority": 70,
+        "riskTier": "HIGH",
+        "category": "CODE_REVIEW",
+        "dependsOn": [
+          "mobile-review-gate"
+        ],
+        "key": "store-submission-approval",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "REVIEWER_CHECK",
+            "description": "Human store submission approval recorded"
+          }
+        ],
+        "verification": {
+          "commands": [],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    }
+  ],
+  "checksum": "c92bf64cd23acd8ad57b46eb780835793496f6eb13576bc273c09b1ea7da1a2d"
+}

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-05T12:05:00.000Z",
+  "tasks": [
+    {
+      "id": "W0-GATE",
+      "wave": 0,
+      "title": "Wave 0 Research, Architecture, Contracts, Threat Model & QA Spec",
+      "owner": "@verifier",
+      "state": "COMPLETED",
+      "verificationLevel": "INDEPENDENTLY_VERIFIED",
+      "dependsOn": [],
+      "deliverables": ["reports/WAVE_0_VERIFICATION.md"]
+    },
+    {
+      "id": "W1-GATE",
+      "wave": 1,
+      "title": "Wave 1 Foundation: Monorepo, Contracts, Security, Telemetry, Event-Bus, SQLite WAL, Sandbox, Workspace, Scheduler, SDK, Mock Adapter & CLI",
+      "owner": "@verifier",
+      "state": "COMPLETED",
+      "verificationLevel": "INDEPENDENTLY_VERIFIED",
+      "dependsOn": ["W0-GATE"],
+      "deliverables": ["reports/WAVE_1_VERIFICATION.md"]
+    },
+    {
+      "id": "W2-GATE",
+      "wave": 2,
+      "title": "Wave 2 Functional MVP: Forge Verify (8 Gates), Registry, Router, 7 Real AI Agent Adapters & Core Orchestrator",
+      "owner": "@verifier",
+      "state": "COMPLETED",
+      "verificationLevel": "INDEPENDENTLY_VERIFIED",
+      "dependsOn": ["W1-GATE"],
+      "deliverables": ["reports/WAVE_2_VERIFICATION.md"]
+    },
+    {
+      "id": "W3-GATE",
+      "wave": 3,
+      "title": "Wave 3 Intelligence, Ecosystem & Complete CLI (Memory FTS5, Budget, Benchmark, Skills, 10 Workflows, Studio HTTP+SSE API & 18 CLI Commands)",
+      "owner": "@verifier-2",
+      "state": "COMPLETED",
+      "verificationLevel": "INDEPENDENTLY_VERIFIED",
+      "dependsOn": ["W2-GATE"],
+      "deliverables": ["reports/WAVE_3_VERIFICATION.md"]
+    },
+    {
+      "id": "W4-GATE",
+      "wave": 4,
+      "title": "Wave 4 Forge Studio Web UI (14 Views), Tauri 2 + Desktop App Shell & Headless Chrome Live E2E",
+      "owner": "@verifier-3",
+      "state": "COMPLETED",
+      "verificationLevel": "INDEPENDENTLY_VERIFIED",
+      "dependsOn": ["W3-GATE"],
+      "deliverables": ["reports/WAVE_4_VERIFICATION.md"]
+    },
+    {
+      "id": "W5-GATE",
+      "wave": 5,
+      "title": "Wave 5 Sample Buggy Repo, Mission M0 + S1..S8 Acceptance Suite, Open Ecosystem Plugins, CI/CD & Open-Source Documentation",
+      "owner": "@verifier-3",
+      "state": "COMPLETED",
+      "verificationLevel": "INDEPENDENTLY_VERIFIED",
+      "dependsOn": ["W4-GATE"],
+      "deliverables": ["reports/WAVE_5_VERIFICATION.md"]
+    },
+    {
+      "id": "W6-T1",
+      "wave": 6,
+      "title": "Measured Subsystem Performance Benchmarks & Bundle Footprint Audit",
+      "owner": "@performance-engine",
+      "state": "COMPLETED",
+      "verificationLevel": "INDEPENDENTLY_VERIFIED",
+      "dependsOn": ["W5-GATE"],
+      "deliverables": ["scripts/run-perf-benchmarks.mjs", "reports/PERFORMANCE_REPORT.md"]
+    },
+    {
+      "id": "W6-T2",
+      "wave": 6,
+      "title": "Final 13-Domain Security Audit, Public Sandbox Docs Alignment & Known Limitations Disclosure",
+      "owner": "@security-auditor",
+      "state": "COMPLETED",
+      "verificationLevel": "INDEPENDENTLY_VERIFIED",
+      "dependsOn": ["W5-GATE"],
+      "deliverables": [
+        "SECURITY.md",
+        "docs/guides/INSTALLATION.md",
+        "reports/SECURITY_AUDIT.md",
+        "reports/KNOWN_LIMITATIONS.md"
+      ]
+    },
+    {
+      "id": "W6-T3",
+      "wave": 6,
+      "title": "Full 42-File / 290-Test Workspace Regression & V8 Coverage Sweep, 8 Mandatory Directive §22 Reports & .nexaforge Sync",
+      "owner": "@architect",
+      "state": "COMPLETED",
+      "verificationLevel": "INDEPENDENTLY_VERIFIED",
+      "dependsOn": ["W5-GATE", "W6-T1", "W6-T2"],
+      "deliverables": [
+        "apps/cli/src/cli.ts",
+        "tests/studio-e2e/studio.e2e.test.ts",
+        ".nexaforge/**",
+        "reports/SWARM_EXECUTION_REPORT.md",
+        "reports/AGENT_CONTRIBUTION_REPORT.md",
+        "reports/ARCHITECTURE_REPORT.md",
+        "reports/IMPLEMENTATION_REPORT.md",
+        "reports/TEST_REPORT.md",
+        "reports/EVIDENCE_INDEX.md",
+        "reports/FEATURE_STATUS.md",
+        "reports/PROJECT_HANDOFF.md"
+      ]
+    },
+    {
+      "id": "W6-T4",
+      "wave": 6,
+      "title": "Independent System-Wide Wave 6 Verification & Final Release Audit Gate",
+      "owner": "@verifier-3",
+      "state": "COMPLETED",
+      "verificationLevel": "INDEPENDENTLY_VERIFIED",
+      "dependsOn": ["W6-T1", "W6-T2", "W6-T3"],
+      "deliverables": ["reports/WAVE_6_VERIFICATION.md", "reports/FINAL_AUDIT_REPORT.md"]
+    }
+  ]
+}

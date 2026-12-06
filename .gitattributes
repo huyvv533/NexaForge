@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+# Enforce LF line endings across Windows, Linux, and macOS checkouts so SHA-256
+# checksum-pinned skills, benchmark manifests, and deterministic release bundles
+# remain byte-for-byte identical regardless of host git core.autocrlf settings.
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.woff binary
+*.woff2 binary

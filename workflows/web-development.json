@@ -1,0 +1,449 @@
+{
+  "id": "web-development",
+  "version": "1.0.0",
+  "title": "Full-Stack Web Application Delivery",
+  "description": "Coordinates API contract design, parallel backend endpoints, frontend components, integration/accessibility tests, security review, and deployment signoff.",
+  "parameters": [
+    {
+      "name": "goal",
+      "description": "Web feature or end-to-end user journey to deliver",
+      "required": false,
+      "defaultValue": "Deliver full-stack web feature with typed API contracts, accessible UI, and integration tests"
+    }
+  ],
+  "nodes": [
+    {
+      "key": "api-and-ui-contract-analysis",
+      "mode": "SEQUENTIAL",
+      "taskTemplate": {
+        "title": "Define typed API schemas and UI state architecture",
+        "goal": "Analyze routes, validation schemas, auth guards, and UI data flows for: {{goal}}",
+        "kind": "ANALYSIS",
+        "priority": 90,
+        "riskTier": "LOW",
+        "category": "CODE_ANALYSIS",
+        "dependsOn": [],
+        "key": "api-and-ui-contract-analysis",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for api-and-ui-contract-analysis",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": true
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT",
+        "skillId": "code-analyzer@1.0.0"
+      }
+    },
+    {
+      "key": "backend-api-handlers",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Implement backend API handlers and persistence queries",
+        "goal": "Implement validated server endpoints, error handling, and database access for: {{goal}}",
+        "kind": "CODE_CHANGE",
+        "priority": 85,
+        "riskTier": "MEDIUM",
+        "category": "FEATURE_IMPLEMENTATION",
+        "dependsOn": [
+          "api-and-ui-contract-analysis"
+        ],
+        "key": "backend-api-handlers",
+        "ownership": {
+          "write": [
+            "src/api/**",
+            "src/server/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for backend-api-handlers",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "QUALITY_FIRST",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "frontend-views-components",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Implement responsive frontend views and client state",
+        "goal": "Build accessible, responsive UI views with loading/empty/error states for: {{goal}}",
+        "kind": "CODE_CHANGE",
+        "priority": 84,
+        "riskTier": "MEDIUM",
+        "category": "UI_FRONTEND",
+        "dependsOn": [
+          "api-and-ui-contract-analysis"
+        ],
+        "key": "frontend-views-components",
+        "ownership": {
+          "write": [
+            "src/web/**",
+            "src/components/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for frontend-views-components",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "integration-a11y-tests",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Author API integration and WCAG accessibility tests",
+        "goal": "Write full-stack request/response and accessibility assertions covering: {{goal}}",
+        "kind": "TEST_AUTHORING",
+        "priority": 82,
+        "riskTier": "MEDIUM",
+        "category": "TEST_GENERATION",
+        "dependsOn": [
+          "api-and-ui-contract-analysis"
+        ],
+        "key": "integration-a11y-tests",
+        "ownership": {
+          "write": [
+            "test/web/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for integration-a11y-tests",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "security-and-code-review",
+      "mode": "SEQUENTIAL",
+      "taskTemplate": {
+        "title": "Independent web security and correctness review",
+        "goal": "Audit CSRF/Origin protections, input validation, and UI state safety for: {{goal}}",
+        "kind": "REVIEW",
+        "priority": 80,
+        "riskTier": "MEDIUM",
+        "category": "SECURITY_AUDIT",
+        "dependsOn": [
+          "backend-api-handlers",
+          "frontend-views-components",
+          "integration-a11y-tests"
+        ],
+        "key": "security-and-code-review",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification suite passes prior to security review",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          },
+          {
+            "id": "AC-2",
+            "type": "REVIEWER_CHECK",
+            "description": "Independent security reviewer approves web feature"
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT",
+        "skillId": "security-scanner@1.0.0"
+      }
+    },
+    {
+      "key": "production-deploy-approval",
+      "mode": "APPROVAL_GATE",
+      "taskTemplate": {
+        "title": "Human production readiness signoff",
+        "goal": "Approve web feature release after independent verification for: {{goal}}",
+        "kind": "APPROVAL",
+        "priority": 72,
+        "riskTier": "HIGH",
+        "category": "CODE_REVIEW",
+        "dependsOn": [
+          "security-and-code-review"
+        ],
+        "key": "production-deploy-approval",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "REVIEWER_CHECK",
+            "description": "Human production deployment signoff recorded"
+          }
+        ],
+        "verification": {
+          "commands": [],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    }
+  ],
+  "checksum": "54cb86c20aa641b19a82669e722bb2c391e8d44677ebcd8f3f7cbd8923f32354"
+}

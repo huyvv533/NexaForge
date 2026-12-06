@@ -1,0 +1,11 @@
+{
+  "name": "nexaforge-sample-buggy-repo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Mandatory dependency-free ESM sample target repository for NexaForge Mission M0 and S1-S8 acceptance verification.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

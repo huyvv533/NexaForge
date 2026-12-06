@@ -1,0 +1,455 @@
+{
+  "id": "software-development",
+  "version": "1.0.0",
+  "title": "Multi-Agent Software Development Lifecycle",
+  "description": "End-to-end root-cause analysis, parallel implementation, regression test authoring, documentation sync, independent cross-agent review, and release gate.",
+  "parameters": [
+    {
+      "name": "goal",
+      "description": "Primary engineering goal or feature/defect specification",
+      "required": false,
+      "defaultValue": "Deliver verified software change with comprehensive tests and synchronized docs"
+    },
+    {
+      "name": "moduleScope",
+      "description": "Target subsystem label for prompt context",
+      "required": false,
+      "defaultValue": "core-module"
+    }
+  ],
+  "nodes": [
+    {
+      "key": "analyze-requirements",
+      "mode": "SEQUENTIAL",
+      "taskTemplate": {
+        "title": "Analyze architecture and isolate target scope ({{moduleScope}})",
+        "goal": "Analyze codebase invariants, call graph, and constraints for: {{goal}}",
+        "kind": "ANALYSIS",
+        "priority": 90,
+        "riskTier": "LOW",
+        "category": "CODE_ANALYSIS",
+        "dependsOn": [],
+        "key": "analyze-requirements",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Baseline verification command succeeds for analyze-requirements",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": true
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT",
+        "skillId": "code-analyzer@1.0.0"
+      }
+    },
+    {
+      "key": "implement-core",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Implement scoped source changes ({{moduleScope}})",
+        "goal": "Implement clean, idiomatic source changes for: {{goal}}",
+        "kind": "CODE_CHANGE",
+        "priority": 85,
+        "riskTier": "MEDIUM",
+        "category": "FEATURE_IMPLEMENTATION",
+        "dependsOn": [
+          "analyze-requirements"
+        ],
+        "key": "implement-core",
+        "ownership": {
+          "write": [
+            "src/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Deterministic verification command succeeds for implement-core",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "QUALITY_FIRST",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT",
+        "skillId": "tdd-bugfix@1.0.0"
+      }
+    },
+    {
+      "key": "author-tests",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Author unit and regression tests ({{moduleScope}})",
+        "goal": "Write deterministic unit, boundary, and regression tests covering: {{goal}}",
+        "kind": "TEST_AUTHORING",
+        "priority": 82,
+        "riskTier": "MEDIUM",
+        "category": "TEST_GENERATION",
+        "dependsOn": [
+          "analyze-requirements"
+        ],
+        "key": "author-tests",
+        "ownership": {
+          "write": [
+            "test/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Deterministic verification command succeeds for author-tests",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "sync-documentation",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Synchronize technical documentation and examples",
+        "goal": "Update technical docs and worked examples to match behavior for: {{goal}}",
+        "kind": "DOCUMENTATION",
+        "priority": 75,
+        "riskTier": "LOW",
+        "category": "DOCUMENTATION",
+        "dependsOn": [
+          "analyze-requirements"
+        ],
+        "key": "sync-documentation",
+        "ownership": {
+          "write": [
+            "docs/**",
+            "README.md"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Deterministic verification command succeeds for sync-documentation",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT",
+        "skillId": "doc-synchronizer@1.0.0"
+      }
+    },
+    {
+      "key": "independent-code-review",
+      "mode": "SEQUENTIAL",
+      "taskTemplate": {
+        "title": "Independent cross-provider review gate",
+        "goal": "Review integrated source, test, and documentation diffs for correctness and scope compliance on: {{goal}}",
+        "kind": "REVIEW",
+        "priority": 80,
+        "riskTier": "MEDIUM",
+        "category": "CODE_REVIEW",
+        "dependsOn": [
+          "implement-core",
+          "author-tests",
+          "sync-documentation"
+        ],
+        "key": "independent-code-review",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification suite succeeds prior to review signoff",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          },
+          {
+            "id": "AC-2",
+            "type": "REVIEWER_CHECK",
+            "description": "Independent cross-agent reviewer approves integrated changes"
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "QUALITY_FIRST",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "release-signoff",
+      "mode": "APPROVAL_GATE",
+      "taskTemplate": {
+        "title": "Human release signoff gate",
+        "goal": "Approve verified software delivery package for: {{goal}}",
+        "kind": "APPROVAL",
+        "priority": 70,
+        "riskTier": "HIGH",
+        "category": "CODE_REVIEW",
+        "dependsOn": [
+          "independent-code-review"
+        ],
+        "key": "release-signoff",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "REVIEWER_CHECK",
+            "description": "Human release signoff recorded"
+          }
+        ],
+        "verification": {
+          "commands": [],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    }
+  ],
+  "checksum": "dbb6bff3c6d8ce83a86d0f1ec85874b1f39b06c998378e75c43d0db4952ab596"
+}

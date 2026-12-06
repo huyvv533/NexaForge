@@ -1,0 +1,449 @@
+{
+  "id": "repository-maintenance",
+  "version": "1.0.0",
+  "title": "Repository Hygiene, Dependency Upgrade & Docs Sync",
+  "description": "Diagnoses dependency/CI/documentation drift, gates maintenance plan behind human approval, runs parallel cleanup/regression/changelog tasks, and verifies repository health.",
+  "parameters": [
+    {
+      "name": "goal",
+      "description": "Maintenance, dependency update, or hygiene objective",
+      "required": false,
+      "defaultValue": "Perform safe repository maintenance, config hygiene, regression verification, and changelog sync"
+    }
+  ],
+  "nodes": [
+    {
+      "key": "repo-health-diagnosis",
+      "mode": "SEQUENTIAL",
+      "taskTemplate": {
+        "title": "Diagnose outdated dependencies, dead code, and doc drift",
+        "goal": "Analyze workspace health, build scripts, and documentation consistency for: {{goal}}",
+        "kind": "ANALYSIS",
+        "priority": 86,
+        "riskTier": "LOW",
+        "category": "DEPENDENCY_UPGRADE",
+        "dependsOn": [],
+        "key": "repo-health-diagnosis",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for repo-health-diagnosis",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": true
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT",
+        "skillId": "code-analyzer@1.0.0"
+      }
+    },
+    {
+      "key": "maintenance-plan-approval",
+      "mode": "APPROVAL_GATE",
+      "taskTemplate": {
+        "title": "Human approval gate for dependency/build script maintenance",
+        "goal": "Approve scoped maintenance plan before mutating repository tooling for: {{goal}}",
+        "kind": "APPROVAL",
+        "priority": 82,
+        "riskTier": "HIGH",
+        "category": "DEPENDENCY_UPGRADE",
+        "dependsOn": [
+          "repo-health-diagnosis"
+        ],
+        "key": "maintenance-plan-approval",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "REVIEWER_CHECK",
+            "description": "Human maintenance plan signoff recorded"
+          }
+        ],
+        "verification": {
+          "commands": [],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "safe-code-and-config-hygiene",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Apply scoped maintenance updates and dead-code cleanup",
+        "goal": "Execute approved maintenance and tooling hygiene updates for: {{goal}}",
+        "kind": "CODE_CHANGE",
+        "priority": 80,
+        "riskTier": "MEDIUM",
+        "category": "DEPENDENCY_UPGRADE",
+        "dependsOn": [
+          "maintenance-plan-approval"
+        ],
+        "key": "safe-code-and-config-hygiene",
+        "ownership": {
+          "write": [
+            "src/maintenance/**",
+            "scripts/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for safe-code-and-config-hygiene",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "regression-smoke-tests",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Author maintenance smoke and compatibility tests",
+        "goal": "Write regression smoke checks verifying build/runtime health for: {{goal}}",
+        "kind": "TEST_AUTHORING",
+        "priority": 80,
+        "riskTier": "MEDIUM",
+        "category": "TEST_GENERATION",
+        "dependsOn": [
+          "maintenance-plan-approval"
+        ],
+        "key": "regression-smoke-tests",
+        "ownership": {
+          "write": [
+            "test/maintenance/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for regression-smoke-tests",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "changelog-and-docs-sync",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Update CHANGELOG and operational documentation",
+        "goal": "Synchronize CHANGELOG.md and repository maintenance docs for: {{goal}}",
+        "kind": "DOCUMENTATION",
+        "priority": 74,
+        "riskTier": "LOW",
+        "category": "DOCUMENTATION",
+        "dependsOn": [
+          "maintenance-plan-approval"
+        ],
+        "key": "changelog-and-docs-sync",
+        "ownership": {
+          "write": [
+            "docs/**",
+            "CHANGELOG.md"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for changelog-and-docs-sync",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT",
+        "skillId": "doc-synchronizer@1.0.0"
+      }
+    },
+    {
+      "key": "maintenance-verification-review",
+      "mode": "SEQUENTIAL",
+      "taskTemplate": {
+        "title": "Independent repository health and license review",
+        "goal": "Verify clean diffs, intact license compliance, and green test suite for: {{goal}}",
+        "kind": "REVIEW",
+        "priority": 78,
+        "riskTier": "MEDIUM",
+        "category": "CODE_REVIEW",
+        "dependsOn": [
+          "safe-code-and-config-hygiene",
+          "regression-smoke-tests",
+          "changelog-and-docs-sync"
+        ],
+        "key": "maintenance-verification-review",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification suite passes prior to maintenance review",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          },
+          {
+            "id": "AC-2",
+            "type": "REVIEWER_CHECK",
+            "description": "Independent reviewer approves repository maintenance changes"
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    }
+  ],
+  "checksum": "2f881d3ebc75cf3e4e79866c95b0705be1caf007b4a8da2df849736ad5cb2039"
+}

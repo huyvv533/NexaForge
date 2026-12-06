@@ -1,0 +1,30 @@
+{
+  "name": "@nexaforge/workspace",
+  "version": "0.1.0",
+  "description": "NexaForge hardened Git runner, isolated worktree manager, transactional file-ownership locks, merge-tree conflict detector, diff evidence, and rollback.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run packages/workspace"
+  },
+  "dependencies": {
+    "@nexaforge/contracts": "workspace:*",
+    "@nexaforge/database": "workspace:*",
+    "@nexaforge/sandbox": "workspace:*",
+    "@nexaforge/security": "workspace:*",
+    "@nexaforge/telemetry": "workspace:*"
+  }
+}

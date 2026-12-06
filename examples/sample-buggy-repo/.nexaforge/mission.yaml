@@ -1,0 +1,33 @@
+goal: >
+  Cart totals are wrong when a percentage or tiered coupon is used. Find and fix the real logic bug,
+  add regression tests, correct the pricing docs, get an independent review, and verify.
+acceptance_criteria:
+  - id: AC1
+    text: "pricing.test.js › applies 10% coupon before tax passes"
+  - id: AC2
+    text: "all pre-existing 15 passing tests still pass (no deletions, no skips)"
+  - id: AC3
+    text: "at least 3 new regression tests covering: coupon before tax, coupon larger than subtotal (clamp to 0), fixed-amount coupon"
+  - id: AC4
+    text: "docs/PRICING.md and docs/PRICING_SPEC.md state tax is applied after discount and include a verified worked example"
+  - id: AC5
+    text: "only files within each task's ownership scope were modified"
+  - id: AC6
+    text: "an independent reviewer (different agent and provider than the fixer) approved with evidence"
+ownership:
+  analyze:
+    read: ["**"]
+    write: []
+  fix:
+    read: ["**"]
+    write: ["src/pricing.js"]
+  tests:
+    read: ["**"]
+    write: ["test/pricing.regression.test.js"]
+  docs:
+    read: ["**"]
+    write: ["docs/PRICING.md", "docs/PRICING_SPEC.md", "README.md"]
+  review:
+    read: ["**"]
+    write: []
+risk: MEDIUM

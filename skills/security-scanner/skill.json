@@ -1,0 +1,48 @@
+{
+  "id": "security-scanner@1.0.0",
+  "name": "security-scanner",
+  "version": "1.0.0",
+  "description": "Security vulnerability, secret-exposure, path-containment, and command-safety audit skill.",
+  "author": "NexaForge Security Team",
+  "license": "Apache-2.0",
+  "trustTier": "BUILTIN",
+  "capabilities": [
+    "security-audit",
+    "secret-detection",
+    "threat-review"
+  ],
+  "supportedAgents": [
+    "mock",
+    "codex",
+    "antigravity",
+    "claude-code",
+    "gemini",
+    "opencode",
+    "cursor",
+    "ollama"
+  ],
+  "permissions": [
+    "fs:read",
+    "proc:exec"
+  ],
+  "dependencies": [],
+  "preferredCategories": [
+    "SECURITY_AUDIT",
+    "CODE_REVIEW"
+  ],
+  "entryPoint": "PROMPT.md",
+  "integrityChecksum": "e23754a1a97f2757afa513966369c60f290f83c11eeedda61c68310943d83406",
+  "files": [
+    {
+      "path": "PROMPT.md",
+      "sha256": "4cd91f0d177695865aebce799ac19f5540947d90949826de8e7d2a7692c895fe",
+      "bytes": 1162
+    },
+    {
+      "path": "rules.json",
+      "sha256": "2a73b6e6988f0cfd124709b2d99658193f1d50c65c9b263e2ce1982631f14162",
+      "bytes": 225
+    }
+  ],
+  "manifestSha256": "79b54fc50cacf2cfd5daedb0b0b05d0d01a1c3fd44db5fe9a64dbab4ec78f95f"
+}

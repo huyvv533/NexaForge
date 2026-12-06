@@ -1,0 +1,6 @@
+.nexaforge/state/
+.nexaforge/runtime/
+.nexaforge/worktrees/
+.nexaforge/exports/
+.nexaforge/artifacts/
+node_modules/

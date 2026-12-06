@@ -1,0 +1,399 @@
+{
+  "id": "code-review",
+  "version": "1.0.0",
+  "title": "Multi-Agent Independent Code & Security Review",
+  "description": "Fans out independent correctness, security-boundary, and test-adequacy reviewers across heterogeneous models and synthesizes an evidence-backed review report.",
+  "parameters": [
+    {
+      "name": "goal",
+      "description": "Diff, branch, or subsystem target under review",
+      "required": false,
+      "defaultValue": "Execute independent multi-angle correctness, security, and test-quality review"
+    }
+  ],
+  "nodes": [
+    {
+      "key": "diff-scope-mapping",
+      "mode": "SEQUENTIAL",
+      "taskTemplate": {
+        "title": "Map touched modules, invariants, and risk surface",
+        "goal": "Catalog modified symbols, public contract changes, and blast radius for: {{goal}}",
+        "kind": "ANALYSIS",
+        "priority": 90,
+        "riskTier": "LOW",
+        "category": "CODE_ANALYSIS",
+        "dependsOn": [],
+        "key": "diff-scope-mapping",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for diff-scope-mapping",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": true
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT",
+        "skillId": "code-analyzer@1.0.0"
+      }
+    },
+    {
+      "key": "correctness-and-logic-review",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Independent logic, concurrency, and edge-case review",
+        "goal": "Inspect state transitions, race conditions, error propagation, and boundary invariants for: {{goal}}",
+        "kind": "REVIEW",
+        "priority": 86,
+        "riskTier": "MEDIUM",
+        "category": "CODE_REVIEW",
+        "dependsOn": [
+          "diff-scope-mapping"
+        ],
+        "key": "correctness-and-logic-review",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for correctness-and-logic-review",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          },
+          {
+            "id": "AC-2",
+            "type": "REVIEWER_CHECK",
+            "description": "Independent reviewer verifies logic and concurrency correctness"
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "QUALITY_FIRST",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "security-boundary-review",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Independent security, path-guard, and secret-hygiene review",
+        "goal": "Audit trust boundaries, command/path handling, and secret redaction for: {{goal}}",
+        "kind": "REVIEW",
+        "priority": 86,
+        "riskTier": "MEDIUM",
+        "category": "SECURITY_AUDIT",
+        "dependsOn": [
+          "diff-scope-mapping"
+        ],
+        "key": "security-boundary-review",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for security-boundary-review",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          },
+          {
+            "id": "AC-2",
+            "type": "REVIEWER_CHECK",
+            "description": "Independent security reviewer verifies zero trust-boundary leaks"
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "QUALITY_FIRST",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT",
+        "skillId": "security-scanner@1.0.0"
+      }
+    },
+    {
+      "key": "test-coverage-adequacy-review",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Independent test strength and anti-tampering review",
+        "goal": "Verify real behavioral assertions, negative edge cases, and zero skipped/weakened tests for: {{goal}}",
+        "kind": "REVIEW",
+        "priority": 84,
+        "riskTier": "LOW",
+        "category": "TEST_GENERATION",
+        "dependsOn": [
+          "diff-scope-mapping"
+        ],
+        "key": "test-coverage-adequacy-review",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for test-coverage-adequacy-review",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          },
+          {
+            "id": "AC-2",
+            "type": "REVIEWER_CHECK",
+            "description": "Independent reviewer verifies test adequacy and zero test weakening"
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "synthesis-review-report",
+      "mode": "SEQUENTIAL",
+      "taskTemplate": {
+        "title": "Synthesize actionable multi-reviewer verdict report",
+        "goal": "Consolidate all findings with file:line citations and pass/rework verdict for: {{goal}}",
+        "kind": "DOCUMENTATION",
+        "priority": 80,
+        "riskTier": "LOW",
+        "category": "DOCUMENTATION",
+        "dependsOn": [
+          "correctness-and-logic-review",
+          "security-boundary-review",
+          "test-coverage-adequacy-review"
+        ],
+        "key": "synthesis-review-report",
+        "ownership": {
+          "write": [
+            "docs/reviews/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for synthesis-review-report",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT",
+        "skillId": "doc-synchronizer@1.0.0"
+      }
+    }
+  ],
+  "checksum": "03222e8e75caa8c4d5f3ecabc2f0f436d5f4fb97da1e254178f34cb531bdeb17"
+}

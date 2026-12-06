@@ -1,0 +1,49 @@
+{
+  "id": "doc-synchronizer@1.0.0",
+  "name": "doc-synchronizer",
+  "version": "1.0.0",
+  "description": "Synchronizes technical documentation, ADRs, API references, and worked examples with verified code behavior.",
+  "author": "NexaForge Core Team",
+  "license": "Apache-2.0",
+  "trustTier": "BUILTIN",
+  "capabilities": [
+    "documentation-sync",
+    "adr-maintenance",
+    "example-verification"
+  ],
+  "supportedAgents": [
+    "mock",
+    "codex",
+    "antigravity",
+    "claude-code",
+    "gemini",
+    "opencode",
+    "cursor",
+    "ollama"
+  ],
+  "permissions": [
+    "fs:read",
+    "fs:write",
+    "proc:exec",
+    "git:write"
+  ],
+  "dependencies": [],
+  "preferredCategories": [
+    "DOCUMENTATION"
+  ],
+  "entryPoint": "PROMPT.md",
+  "integrityChecksum": "c11bcd6a05e4319b23d097304d558eaa84e680c4523721d64874d7517bc3e3f1",
+  "files": [
+    {
+      "path": "PROMPT.md",
+      "sha256": "418d7a6cb19517dad8ec401239ebfe1cac3b8cced0ebcab94e68594030993357",
+      "bytes": 1069
+    },
+    {
+      "path": "style-guide.md",
+      "sha256": "cbded778d89ba33264bc4b86308dd5fd4be57c534c36123bf38b823da3849d6a",
+      "bytes": 389
+    }
+  ],
+  "manifestSha256": "12eb06fd951d4d1080e020518aa741bd333b3b0ab69980aeab84bed5c185e9db"
+}

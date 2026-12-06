@@ -1,0 +1,52 @@
+{
+  "id": "tdd-bugfix@1.0.0",
+  "name": "tdd-bugfix",
+  "version": "1.0.0",
+  "description": "Red-Green-Refactor defect resolution skill enforcing failing-test-first reproduction and scoped edits.",
+  "author": "NexaForge Core Team",
+  "license": "Apache-2.0",
+  "trustTier": "BUILTIN",
+  "capabilities": [
+    "tdd-workflow",
+    "defect-reproduction",
+    "regression-testing"
+  ],
+  "supportedAgents": [
+    "mock",
+    "codex",
+    "antigravity",
+    "claude-code",
+    "gemini",
+    "opencode",
+    "cursor",
+    "ollama"
+  ],
+  "permissions": [
+    "fs:read",
+    "fs:write",
+    "proc:exec",
+    "git:write"
+  ],
+  "dependencies": [
+    "code-analyzer@1.0.0"
+  ],
+  "preferredCategories": [
+    "BUG_FIX",
+    "TEST_GENERATION"
+  ],
+  "entryPoint": "PROMPT.md",
+  "integrityChecksum": "9fc0a19683e0a117a1677d93d72750ea5a25aec94aa4ade5b66b56f4544800ef",
+  "files": [
+    {
+      "path": "PROMPT.md",
+      "sha256": "b80ad6647a69c22cbd7e816d92167dd591af5c750d6953416d27ccac41c2a1fa",
+      "bytes": 1070
+    },
+    {
+      "path": "checklist.md",
+      "sha256": "c84edc0749cb189681d47d4d307696cb3e5aef8cebda6f7c04f19e797168f7bb",
+      "bytes": 338
+    }
+  ],
+  "manifestSha256": "e19e48170325468195e78c0f498475bde45a1677a6a0a784423e11a01fc342e2"
+}

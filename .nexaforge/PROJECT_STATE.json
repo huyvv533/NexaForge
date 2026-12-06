@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "NexaForge",
+    "tagline": "Kubernetes for AI Coding Agents — One project. Multiple AI agents. Verifiable results.",
+    "license": "Apache-2.0",
+    "repositoryRoot": "D:/tu-kiem-tien/NexaForge",
+    "releaseReadiness": "VERIFIED"
+  },
+  "completedWaves": [
+    {
+      "wave": 0,
+      "name": "Wave 0 — Research, Architecture, Contracts, Security & QA Foundation",
+      "status": "VERIFIED",
+      "gateReportPath": "reports/WAVE_0_VERIFICATION.md"
+    },
+    {
+      "wave": 1,
+      "name": "Wave 1 — Foundation: Monorepo, Contracts, Security, Telemetry, Event-Bus, SQLite WAL, Sandbox, Workspace, Scheduler, SDK, Mock Adapter & CLI",
+      "status": "VERIFIED",
+      "gateReportPath": "reports/WAVE_1_VERIFICATION.md"
+    },
+    {
+      "wave": 2,
+      "name": "Wave 2 — Functional MVP: Forge Verify (8 Gates), Registry, Router, 7 Real AI Agent Adapters & Core Orchestrator",
+      "status": "VERIFIED",
+      "gateReportPath": "reports/WAVE_2_VERIFICATION.md"
+    },
+    {
+      "wave": 3,
+      "name": "Wave 3 — Intelligence, Ecosystem & Complete CLI: Memory (FTS5 + Handoff), Budget, Benchmark (13 Categories), Skills, 10 Workflows, Studio HTTP+SSE API & 18 CLI Commands",
+      "status": "VERIFIED",
+      "gateReportPath": "reports/WAVE_3_VERIFICATION.md"
+    },
+    {
+      "wave": 4,
+      "name": "Wave 4 — Forge Studio Web UI (14 Views), Tauri 2 + Desktop App Shell & Headless Chrome Live E2E",
+      "status": "VERIFIED",
+      "gateReportPath": "reports/WAVE_4_VERIFICATION.md"
+    },
+    {
+      "wave": 5,
+      "name": "Wave 5 — Sample Buggy Repo, Mission M0 + S1..S8 Acceptance Suite, Open Ecosystem Plugins, CI/CD & Open-Source Documentation",
+      "status": "VERIFIED",
+      "gateReportPath": "reports/WAVE_5_VERIFICATION.md"
+    },
+    {
+      "wave": 6,
+      "name": "Wave 6 — Hardening, Performance Benchmarks, Final Independent Security Audit, Mandatory Reports & Release Gate",
+      "status": "VERIFIED",
+      "gateReportPath": "reports/WAVE_6_VERIFICATION.md",
+      "finalAuditReportPath": "reports/FINAL_AUDIT_REPORT.md"
+    }
+  ],
+  "currentWave": {
+    "wave": 6,
+    "name": "Wave 6 — Hardening, Performance Benchmarks, Final Independent Security Audit, Mandatory Reports & Release Gate",
+    "status": "VERIFIED",
+    "startedAt": "2026-12-05T11:19:03.000Z",
+    "updatedAt": "2026-12-05T12:05:00.000Z",
+    "gateVerifier": "@verifier-3",
+    "gateReportPath": "reports/WAVE_6_VERIFICATION.md",
+    "finalAuditReportPath": "reports/FINAL_AUDIT_REPORT.md"
+  },
+  "hostEnvironment": {
+    "os": "win32",
+    "shell": "Windows PowerShell 5.1",
+    "nodeVersion": "v24.11.0",
+    "sqliteEngine": "node:sqlite (DatabaseSync, SQLite 3.50.4, WAL + STRICT + FTS5 verified)",
+    "corepackVersion": "0.34.0",
+    "pnpmVersion": "9.15.9",
+    "gitVersion": "2.51.0.windows.1",
+    "installedAgentClis": [
+      { "adapter": "codex", "executable": "codex.cmd", "version": "0.166.0" },
+      { "adapter": "antigravity", "executable": "agy.EXE", "version": "1.5.22" }
+    ],
+    "rustToolchainInstalled": false,
+    "rustGatingNote": "cargo/rustc absent on host; Tauri 2 native Rust binary build is gated honestly per ADR-004 (RUST_TOOLCHAIN_NOT_INSTALLED) while Forge Studio (127.0.0.1:7420) and Node-native Desktop App-Mode Launcher run natively."
+  },
+  "workspacePackagesImplemented": [
+    "@nexaforge/contracts",
+    "@nexaforge/security",
+    "@nexaforge/telemetry",
+    "@nexaforge/event-bus",
+    "@nexaforge/database",
+    "@nexaforge/sandbox",
+    "@nexaforge/workspace",
+    "@nexaforge/memory",
+    "@nexaforge/budget",
+    "@nexaforge/benchmark",
+    "@nexaforge/skills",
+    "@nexaforge/workflows",
+    "@nexaforge/registry",
+    "@nexaforge/scheduler",
+    "@nexaforge/verifier",
+    "@nexaforge/router",
+    "@nexaforge/sdk",
+    "@nexaforge/adapter-mock",
+    "@nexaforge/adapter-codex",
+    "@nexaforge/adapter-antigravity",
+    "@nexaforge/adapter-claude-code",
+    "@nexaforge/adapter-gemini",
+    "@nexaforge/adapter-opencode",
+    "@nexaforge/adapter-cursor",
+    "@nexaforge/adapter-ollama",
+    "@nexaforge/core",
+    "@nexaforge/cli",
+    "@nexaforge/web",
+    "@nexaforge/desktop",
+    "@nexaforge/example-custom-adapter-plugin",
+    "@nexaforge/example-custom-workflow-plugin"
+  ],
+  "invariants": {
+    "taskStatesCount": 13,
+    "taskStates": [
+      "CREATED",
+      "PLANNED",
+      "QUEUED",
+      "ASSIGNED",
+      "RUNNING",
+      "BLOCKED",
+      "RETRYING",
+      "REVIEWING",
+      "VERIFYING",
+      "AWAITING_APPROVAL",
+      "COMPLETED",
+      "FAILED",
+      "CANCELLED"
+    ],
+    "verificationLevels": [
+      "AGENT_REPORTED_SUCCESS",
+      "PROCESS_EXITED_OK",
+      "TESTS_PASSED",
+      "INDEPENDENTLY_VERIFIED",
+      "HUMAN_APPROVED"
+    ],
+    "verificationGates": [
+      "G1_EXECUTION_PROOF",
+      "G2_FILE_SCOPE",
+      "G3_TEST_EXECUTION",
+      "G4_REGRESSION",
+      "G5_SECURITY_SCAN",
+      "G6_INDEPENDENT_REVIEW",
+      "G7_ACCEPTANCE_CRITERIA",
+      "G8_FINAL_DECISION"
+    ],
+    "studioViewsCount": 14,
+    "canonicalCliCommandsCount": 18,
+    "workflowTemplatesCount": 10,
+    "benchmarkCategoriesCount": 13
+  }
+}

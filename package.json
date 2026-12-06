@@ -1,0 +1,56 @@
+{
+  "name": "nexaforge",
+  "private": true,
+  "version": "0.1.0",
+  "description": "NexaForge — Kubernetes for AI Coding Agents. Deterministic local-first multi-agent orchestration with 8-gate evidence-driven verification.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/huyvv533/NexaForge.git"
+  },
+  "homepage": "https://github.com/huyvv533/NexaForge",
+  "bugs": {
+    "url": "https://github.com/huyvv533/NexaForge/issues"
+  },
+  "type": "module",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "check:deps": "node scripts/check-dep-graph.mjs",
+    "check:quality": "node scripts/check-code-quality.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.544.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "@vitest/coverage-v8": "^3.0.8",
+    "playwright-core": "^1.52.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.2",
+    "vite": "^7.3.8",
+    "vitest": "^3.0.8"
+  },
+  "pnpm": {
+    "auditConfig": {
+      "ignoreGhsas": [
+        "GHSA-5gmw-xhrv-c9v3",
+        "GHSA-85c8-ppgw-ccpr",
+        "GHSA-mrhx-c7xc-m3w5"
+      ]
+    }
+  }
+}

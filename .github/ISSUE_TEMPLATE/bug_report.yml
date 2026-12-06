@@ -1,0 +1,112 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Bug Report
+description: Report a reproducible defect in NexaForge Core, 8-Gate Verifier, Router, Adapters, Forge CLI, or Forge Studio.
+title: "[Bug]: "
+labels:
+  - bug
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue in **NexaForge**!
+        - **Security Notice:** Do **NOT** report undisclosed security vulnerabilities in public issues. Please follow `SECURITY.md` and use GitHub **Security -> Advisories -> Report a vulnerability**.
+        - **Secret Hygiene:** Never paste unredacted API keys, OAuth tokens, or private repository paths.
+
+  - type: dropdown
+    id: subsystem
+    attributes:
+      label: Affected Subsystem
+      description: Which NexaForge package or application layer exhibited the defect?
+      options:
+        - "@nexaforge/core (Orchestrator / 13-State Transitions)"
+        - "@nexaforge/scheduler (DAG / Leases / Retries)"
+        - "@nexaforge/verifier (8-Gate Verification G1-G8)"
+        - "@nexaforge/router / @nexaforge/registry / @nexaforge/benchmark"
+        - "@nexaforge/workspace / @nexaforge/sandbox (Git Worktrees / Isolation)"
+        - "@nexaforge/database / @nexaforge/memory / @nexaforge/event-bus (SQLite WAL / FTS5)"
+        - "@nexaforge/security / @nexaforge/telemetry (Redaction / Audit Chain)"
+        - "@nexaforge/skills / @nexaforge/workflows"
+        - "@nexaforge/budget"
+        - "@nexaforge/sdk / Built-in Adapter (codex, antigravity, claude-code, gemini, opencode, cursor, ollama, mock)"
+        - "Forge CLI (@nexaforge/cli)"
+        - "Forge Studio Web (@nexaforge/web)"
+        - "Forge Desktop Launcher (@nexaforge/desktop)"
+        - "Documentation / GitHub Actions CI"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os_platform
+    attributes:
+      label: Operating System
+      options:
+        - "Windows 11 / Windows 10 (PowerShell / NTFS)"
+        - "Linux (x64 / ARM64)"
+        - "macOS (Apple Silicon / Intel)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: isolation_tier
+    attributes:
+      label: Active Isolation Tier
+      description: Isolation mode configured when the bug occurred.
+      options:
+        - "T1_RESTRICTED_ENV (Default Git worktree + restricted process env)"
+        - "T2_CONTAINER (Docker / Podman container sandbox)"
+        - "T3_OS_SANDBOX (Experimental OS-native sandbox)"
+        - "Not Applicable / Build-Time Issue"
+    validations:
+      required: true
+
+  - type: input
+    id: runtime_versions
+    attributes:
+      label: Runtime & Tool Versions
+      description: Output of `node --version`, `pnpm --version`, `git --version`, and NexaForge version/commit.
+      placeholder: "Node v24.11.0, pnpm 9.15.9, git 2.51.0, NexaForge v0.1.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro_steps
+    attributes:
+      label: Minimal Deterministic Reproduction Steps
+      description: Exact commands, workflow ID, or configuration needed to reproduce the behavior.
+      placeholder: |
+        1. Initialize a clean temp repo: `nexaforge init`
+        2. Run command: `nexaforge run "Fix pricing rounding" --workflow bug-investigation-fix --allow-mock --json`
+        3. Observe failure at ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: Expected vs. Actual Behavior
+      description: State what `TaskState`, `GateId` (`G1`-`G8`), `VerificationLevel`, or CLI exit code was expected versus observed.
+      placeholder: |
+        Expected: Task transitions to FAILED with E_SCOPE_VIOLATION at G2_FILE_SCOPE.
+        Actual: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: doctor_diagnostics
+    attributes:
+      label: "`nexaforge doctor --json` & Redacted Logs"
+      description: Paste relevant JSON output from `nexaforge doctor --json` or `nexaforge logs <runId> --json` (ensure no personal secrets are included).
+      render: json
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Pre-Submission Checks
+      options:
+        - label: I searched existing issues to confirm this is not a duplicate.
+          required: true
+        - label: This report contains NO undisclosed security exploits and NO unredacted credentials/tokens.
+          required: true

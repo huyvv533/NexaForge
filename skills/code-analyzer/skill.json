@@ -1,0 +1,49 @@
+{
+  "id": "code-analyzer@1.0.0",
+  "name": "code-analyzer",
+  "version": "1.0.0",
+  "description": "Deterministic codebase root-cause, call-graph, and invariant analyzer producing structured evidence summaries.",
+  "author": "NexaForge Core Team",
+  "license": "Apache-2.0",
+  "trustTier": "BUILTIN",
+  "capabilities": [
+    "static-analysis",
+    "call-graph-mapping",
+    "root-cause-isolation"
+  ],
+  "supportedAgents": [
+    "mock",
+    "codex",
+    "antigravity",
+    "claude-code",
+    "gemini",
+    "opencode",
+    "cursor",
+    "ollama"
+  ],
+  "permissions": [
+    "fs:read",
+    "proc:exec"
+  ],
+  "dependencies": [],
+  "preferredCategories": [
+    "CODE_ANALYSIS",
+    "BUG_FIX",
+    "REFACTORING"
+  ],
+  "entryPoint": "PROMPT.md",
+  "integrityChecksum": "4ae0fc058889a3b7e07faeda918c4c525acc2b9baef326c72b4858bc80f37cae",
+  "files": [
+    {
+      "path": "PROMPT.md",
+      "sha256": "a7a3a47068f330d92783c069e714c78e0af1b27a41850cc4229b6eedf3742a7a",
+      "bytes": 1012
+    },
+    {
+      "path": "rubric.json",
+      "sha256": "dda7e4c4a8a7049fcf84f87c10fbd13e92e68a2fa5c2432bf50bec7b44769154",
+      "bytes": 211
+    }
+  ],
+  "manifestSha256": "0d7fc347d3fa43153796be872c6892d220ef7b8918d2ccc613063f39adcaf44f"
+}

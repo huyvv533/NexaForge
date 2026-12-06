@@ -1,0 +1,18 @@
+{
+  "name": "@nexaforge/example-custom-workflow-plugin",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Standalone external multi-agent WorkflowDefinition plugin compiled purely via public @nexaforge/workflows and @nexaforge/contracts APIs.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@nexaforge/contracts": "workspace:*",
+    "@nexaforge/workflows": "workspace:*"
+  }
+}

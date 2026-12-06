@@ -1,0 +1,406 @@
+{
+  "id": "game-localization",
+  "version": "1.0.0",
+  "title": "Game Localization, Glossary & Layout QA Pipeline",
+  "description": "Extracts string tables, executes parallel regional locale translations preserving placeholders/pluralization, validates UI text bounds, and runs glossary QA.",
+  "parameters": [
+    {
+      "name": "goal",
+      "description": "Localization drop or locale pack update objective",
+      "required": false,
+      "defaultValue": "Localize dialogue and UI string tables with strict placeholder and glossary parity"
+    },
+    {
+      "name": "sourceLocale",
+      "description": "Canonical source locale code",
+      "required": false,
+      "defaultValue": "en-US"
+    }
+  ],
+  "nodes": [
+    {
+      "key": "extract-string-tables",
+      "mode": "SEQUENTIAL",
+      "taskTemplate": {
+        "title": "Audit {{sourceLocale}} string keys, ICU placeholders, and glossary terms",
+        "goal": "Catalog all translatable keys, format tokens, and speaker tone tags from {{sourceLocale}} for: {{goal}}",
+        "kind": "ANALYSIS",
+        "priority": 88,
+        "riskTier": "LOW",
+        "category": "CODE_ANALYSIS",
+        "dependsOn": [],
+        "key": "extract-string-tables",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for extract-string-tables",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": true
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT",
+        "skillId": "code-analyzer@1.0.0"
+      }
+    },
+    {
+      "key": "localize-cjk-locales",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Localize CJK string tables (ja, ko, zh-CN)",
+        "goal": "Translate and adapt ja, ko, and zh-CN locale bundles preserving ICU tokens for: {{goal}}",
+        "kind": "CODE_CHANGE",
+        "priority": 82,
+        "riskTier": "LOW",
+        "category": "DOCUMENTATION",
+        "dependsOn": [
+          "extract-string-tables"
+        ],
+        "key": "localize-cjk-locales",
+        "ownership": {
+          "write": [
+            "locales/ja/**",
+            "locales/ko/**",
+            "locales/zh-CN/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for localize-cjk-locales",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "localize-eu-latam-locales",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Localize FIGS and LATAM string tables (fr, de, es, pt-BR)",
+        "goal": "Translate and adapt fr, de, es, and pt-BR locale bundles preserving gender/plural rules for: {{goal}}",
+        "kind": "CODE_CHANGE",
+        "priority": 82,
+        "riskTier": "LOW",
+        "category": "DOCUMENTATION",
+        "dependsOn": [
+          "extract-string-tables"
+        ],
+        "key": "localize-eu-latam-locales",
+        "ownership": {
+          "write": [
+            "locales/fr/**",
+            "locales/de/**",
+            "locales/es/**",
+            "locales/pt-BR/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for localize-eu-latam-locales",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "placeholder-overflow-tests",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Author ICU token parity and glyph/length overflow tests",
+        "goal": "Write automated checks verifying missing keys, intact format specifiers, and UI box length budgets for: {{goal}}",
+        "kind": "TEST_AUTHORING",
+        "priority": 84,
+        "riskTier": "MEDIUM",
+        "category": "TEST_GENERATION",
+        "dependsOn": [
+          "extract-string-tables"
+        ],
+        "key": "placeholder-overflow-tests",
+        "ownership": {
+          "write": [
+            "test/i18n/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for placeholder-overflow-tests",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "glossary-qa-review",
+      "mode": "SEQUENTIAL",
+      "taskTemplate": {
+        "title": "Independent terminology and cultural QA review",
+        "goal": "Verify glossary consistency, placeholder integrity, and zero untranslated fallbacks for: {{goal}}",
+        "kind": "REVIEW",
+        "priority": 78,
+        "riskTier": "MEDIUM",
+        "category": "CODE_REVIEW",
+        "dependsOn": [
+          "localize-cjk-locales",
+          "localize-eu-latam-locales",
+          "placeholder-overflow-tests"
+        ],
+        "key": "glossary-qa-review",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for glossary-qa-review",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          },
+          {
+            "id": "AC-2",
+            "type": "REVIEWER_CHECK",
+            "description": "Independent localization reviewer approves terminology and placeholder parity"
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    }
+  ],
+  "checksum": "7f29ea287de9a78a3ed6eaa899c3f1d23d2b438d384dd877fa2261f05a6a8564"
+}

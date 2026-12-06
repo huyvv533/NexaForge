@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "requiredSections": [
+    "rootCauseSummary",
+    "affectedSymbols",
+    "untouchedInvariants",
+    "verificationPlan"
+  ],
+  "requireLineCitations": true,
+  "maxSummaryTokens": 1200
+}

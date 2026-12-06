@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Feature Request
+description: Propose a new orchestration capability, workflow template, Studio view improvement, or CLI enhancement.
+title: "[Feature]: "
+labels:
+  - enhancement
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Propose an enhancement aligned with NexaForge's core architectural invariants:
+        1. **LLM Never Drives State** — state transitions stay deterministic inside `@nexaforge/core`.
+        2. **No Evidence, No Completion** — completion requires verifiable 8-Gate evidence (`G1`–`G8`).
+        3. **Local-First & Honest Boundaries** — zero telemetry by default and explicit disclosure of host/sandbox requirements.
+
+  - type: dropdown
+    id: target_layer
+    attributes:
+      label: Target Architectural Layer
+      options:
+        - "External Plugin / Ecosystem (via @nexaforge/sdk, Skills, or Workflows — zero Core changes)"
+        - "Tier 0-13: Contracts, Security, Telemetry, Event Bus, SQLite Database"
+        - "Tier 20-22: Sandbox, Git Workspace, FTS5 Memory, Budget, Skills, Workflows, Registry"
+        - "Tier 30: Deterministic Scheduler, Explainable Router, 8-Gate Verifier"
+        - "Tier 40-42: Unified Adapter SDK or Core Orchestrator"
+        - "Tier 50-51: Forge CLI, Forge Studio Web UI, or Desktop Shell"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem_statement
+    attributes:
+      label: Problem Statement & Operator Pain Point
+      description: What workflow bottleneck, failure mode, or developer pain point does this solve?
+      placeholder: "When orchestrating 4+ parallel tasks across mixed cloud and local agents, operators currently cannot..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_design
+    attributes:
+      label: Proposed Solution & Determinism Impact
+      description: Describe the proposed CLI flags, Zod contracts, Studio UI surface, or API behavior, and how it preserves deterministic state transitions.
+    validations:
+      required: true
+
+  - type: textarea
+    id: security_and_license
+    attributes:
+      label: Security, Isolation & Apache-2.0 License Considerations
+      description: Does this feature require new permissions (`fs:write`, `proc:exec`, `net:outbound`), new npm dependencies (must be ASF Category A), or cross-platform Windows/Linux/macOS handling?
+      placeholder: "Zero new runtime dependencies; operates within existing T1_RESTRICTED_ENV and G2_FILE_SCOPE rules."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: contribution_readiness
+    attributes:
+      label: Contribution & Governance Checks
+      options:
+        - label: This proposal preserves clean-room Apache-2.0 licensing (no copied AGPL/GPL/CC-BY-NC/unlicensed code).
+          required: true
+        - label: I am interested in submitting a Pull Request with tests once maintainers align on the design.
+          required: false

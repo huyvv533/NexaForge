@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+blank_issues_enabled: false
+contact_links:
+  - name: Private Security Vulnerability Reporting (SECURITY.md)
+    url: https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability
+    about: "Do NOT file public issues for security vulnerabilities. Open a private advisory under this repository's Security -> Advisories tab per SECURITY.md."
+  - name: Apache-2.0 License & Clean-Room Policy Reference
+    url: https://www.apache.org/licenses/LICENSE-2.0
+    about: Review Apache License 2.0 terms alongside docs/research/LICENSE_REVIEW.md before proposing third-party dependencies or integrations.

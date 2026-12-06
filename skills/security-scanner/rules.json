@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "domains": [
+    "secret-exposure",
+    "path-containment",
+    "command-injection",
+    "privilege-escalation",
+    "dependency-integrity",
+    "loopback-api-origin"
+  ],
+  "redactEvidence": true
+}

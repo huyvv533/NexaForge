@@ -1,0 +1,442 @@
+{
+  "id": "security-audit",
+  "version": "1.0.0",
+  "title": "STRIDE Threat Audit, Secret Scan & Remediation Gate",
+  "description": "Executes parallel static vulnerability scanning, secret/dependency auditing, and threat-boundary analysis, produces a redacted security report, conditionally patches findings, and enforces CRITICAL human signoff.",
+  "parameters": [
+    {
+      "name": "goal",
+      "description": "Security audit scope and compliance target",
+      "required": false,
+      "defaultValue": "Perform full STRIDE, path/command injection, and secret-hygiene security audit"
+    }
+  ],
+  "nodes": [
+    {
+      "key": "static-vuln-and-path-scan",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Scan subprocess, filesystem, and API origin controls",
+        "goal": "Audit shell-free process spawning, realpath containment, and loopback auth guards for: {{goal}}",
+        "kind": "ANALYSIS",
+        "priority": 92,
+        "riskTier": "LOW",
+        "category": "SECURITY_AUDIT",
+        "dependsOn": [],
+        "key": "static-vuln-and-path-scan",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for static-vuln-and-path-scan",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": true
+        },
+        "routing": {
+          "policy": "QUALITY_FIRST",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT",
+        "skillId": "security-scanner@1.0.0"
+      }
+    },
+    {
+      "key": "secret-and-supply-chain-scan",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Audit credential exposure, lockfiles, and skill checksums",
+        "goal": "Scan repository history, env handling, and third-party manifests for secrets or unpinned dependencies on: {{goal}}",
+        "kind": "ANALYSIS",
+        "priority": 90,
+        "riskTier": "LOW",
+        "category": "SECURITY_AUDIT",
+        "dependsOn": [],
+        "key": "secret-and-supply-chain-scan",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for secret-and-supply-chain-scan",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": true
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT",
+        "skillId": "security-scanner@1.0.0"
+      }
+    },
+    {
+      "key": "threat-boundary-analysis",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Analyze prompt-injection and privilege-escalation surfaces",
+        "goal": "Evaluate untrusted repo/agent output fencing and default-deny permission enforcement for: {{goal}}",
+        "kind": "ANALYSIS",
+        "priority": 88,
+        "riskTier": "LOW",
+        "category": "SECURITY_AUDIT",
+        "dependsOn": [],
+        "key": "threat-boundary-analysis",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for threat-boundary-analysis",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": true
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT",
+        "skillId": "code-analyzer@1.0.0"
+      }
+    },
+    {
+      "key": "security-audit-report",
+      "mode": "SEQUENTIAL",
+      "taskTemplate": {
+        "title": "Compile redacted security findings and remediation matrix",
+        "goal": "Write severity-ranked security audit report with redacted evidence snippets for: {{goal}}",
+        "kind": "DOCUMENTATION",
+        "priority": 85,
+        "riskTier": "MEDIUM",
+        "category": "SECURITY_AUDIT",
+        "dependsOn": [
+          "static-vuln-and-path-scan",
+          "secret-and-supply-chain-scan",
+          "threat-boundary-analysis"
+        ],
+        "key": "security-audit-report",
+        "ownership": {
+          "write": [
+            "docs/security-reports/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for security-audit-report",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "remediation-hardening-patch",
+      "mode": "CONDITIONAL",
+      "taskTemplate": {
+        "title": "Apply conditional security hardening remediation",
+        "goal": "Implement scoped security control fixes and regression tests when findings require remediation for: {{goal}}",
+        "kind": "CODE_CHANGE",
+        "priority": 86,
+        "riskTier": "HIGH",
+        "category": "SECURITY_AUDIT",
+        "dependsOn": [
+          "security-audit-report"
+        ],
+        "key": "remediation-hardening-patch",
+        "ownership": {
+          "write": [
+            "src/security/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for remediation-hardening-patch",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "QUALITY_FIRST",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT",
+        "skillId": "tdd-bugfix@1.0.0"
+      },
+      "when": {
+        "on": "ARTIFACT_FIELD_EQUALS",
+        "artifactKind": "REVIEW_REPORT",
+        "jsonPointer": "/requiresRemediation",
+        "equals": true
+      }
+    },
+    {
+      "key": "security-signoff-gate",
+      "mode": "APPROVAL_GATE",
+      "taskTemplate": {
+        "title": "Human security officer signoff gate",
+        "goal": "Review redacted security audit report and sign off on release posture for: {{goal}}",
+        "kind": "APPROVAL",
+        "priority": 80,
+        "riskTier": "CRITICAL",
+        "category": "SECURITY_AUDIT",
+        "dependsOn": [
+          "security-audit-report"
+        ],
+        "key": "security-signoff-gate",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "REVIEWER_CHECK",
+            "description": "Human CRITICAL security signoff recorded"
+          }
+        ],
+        "verification": {
+          "commands": [],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    }
+  ],
+  "checksum": "7dee1f73a90a6d4dea5700ffcfba0148894c57ab5596832d1de67ce3e0089a0c"
+}

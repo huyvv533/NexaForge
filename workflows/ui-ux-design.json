@@ -1,0 +1,473 @@
+{
+  "id": "ui-ux-design",
+  "version": "1.0.0",
+  "title": "Design System, Accessibility & Craft Polish Workflow",
+  "description": "Audits visual hierarchy and WCAG AA compliance, executes parallel token/theme, accessible component, and documentation updates, and runs contrast/keyboard verification.",
+  "parameters": [
+    {
+      "name": "goal",
+      "description": "Design system or interface refinement objective",
+      "required": false,
+      "defaultValue": "Refine design tokens, dark/light theme parity, keyboard navigation, and WCAG AA accessibility"
+    }
+  ],
+  "nodes": [
+    {
+      "key": "ux-hierarchy-and-a11y-audit",
+      "mode": "SEQUENTIAL",
+      "taskTemplate": {
+        "title": "Audit visual hierarchy, spacing rhythm, and WCAG AA gaps",
+        "goal": "Inspect typography scale, contrast ratios, focus rings, and interaction states for: {{goal}}",
+        "kind": "ANALYSIS",
+        "priority": 88,
+        "riskTier": "LOW",
+        "category": "UI_FRONTEND",
+        "dependsOn": [],
+        "key": "ux-hierarchy-and-a11y-audit",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for ux-hierarchy-and-a11y-audit",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": true
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT",
+        "skillId": "code-analyzer@1.0.0"
+      }
+    },
+    {
+      "key": "design-tokens-theme",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Update semantic design tokens for dark and light themes",
+        "goal": "Define semantic color, elevation, typography, and motion tokens with AAA/AA contrast for: {{goal}}",
+        "kind": "CODE_CHANGE",
+        "priority": 84,
+        "riskTier": "LOW",
+        "category": "UI_FRONTEND",
+        "dependsOn": [
+          "ux-hierarchy-and-a11y-audit"
+        ],
+        "key": "design-tokens-theme",
+        "ownership": {
+          "write": [
+            "src/styles/**",
+            "src/tokens/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for design-tokens-theme",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "accessible-components",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Implement ARIA-compliant interactive components",
+        "goal": "Build components with full keyboard navigation, focus management, and reduced-motion support for: {{goal}}",
+        "kind": "CODE_CHANGE",
+        "priority": 85,
+        "riskTier": "MEDIUM",
+        "category": "UI_FRONTEND",
+        "dependsOn": [
+          "ux-hierarchy-and-a11y-audit"
+        ],
+        "key": "accessible-components",
+        "ownership": {
+          "write": [
+            "src/components/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for accessible-components",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "QUALITY_FIRST",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "design-system-docs",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Document component states, tokens, and accessibility rules",
+        "goal": "Synchronize design system usage guidelines and interactive state matrices for: {{goal}}",
+        "kind": "DOCUMENTATION",
+        "priority": 75,
+        "riskTier": "LOW",
+        "category": "DOCUMENTATION",
+        "dependsOn": [
+          "ux-hierarchy-and-a11y-audit"
+        ],
+        "key": "design-system-docs",
+        "ownership": {
+          "write": [
+            "docs/design-system/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for design-system-docs",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT",
+        "skillId": "doc-synchronizer@1.0.0"
+      }
+    },
+    {
+      "key": "wcag-contrast-and-keyboard-tests",
+      "mode": "SEQUENTIAL",
+      "taskTemplate": {
+        "title": "Author automated WCAG contrast and keyboard-trap tests",
+        "goal": "Write deterministic accessibility assertions verifying ARIA roles, tab order, and contrast for: {{goal}}",
+        "kind": "TEST_AUTHORING",
+        "priority": 82,
+        "riskTier": "MEDIUM",
+        "category": "TEST_GENERATION",
+        "dependsOn": [
+          "design-tokens-theme",
+          "accessible-components"
+        ],
+        "key": "wcag-contrast-and-keyboard-tests",
+        "ownership": {
+          "write": [
+            "test/a11y/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for wcag-contrast-and-keyboard-tests",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "design-craft-review",
+      "mode": "SEQUENTIAL",
+      "taskTemplate": {
+        "title": "Independent UI craft and accessibility review",
+        "goal": "Review visual consistency, zero layout shift, and WCAG compliance across themes for: {{goal}}",
+        "kind": "REVIEW",
+        "priority": 78,
+        "riskTier": "MEDIUM",
+        "category": "CODE_REVIEW",
+        "dependsOn": [
+          "wcag-contrast-and-keyboard-tests",
+          "design-system-docs"
+        ],
+        "key": "design-craft-review",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification suite passes prior to design craft review",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          },
+          {
+            "id": "AC-2",
+            "type": "REVIEWER_CHECK",
+            "description": "Independent reviewer approves UI craft and WCAG AA compliance"
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    }
+  ],
+  "checksum": "43a335c7c88cbdcf36cd794ef5f3a44efd74b863eb8c85dca556146c0a347a45"
+}

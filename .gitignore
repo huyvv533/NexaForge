@@ -1,0 +1,66 @@
+# ==============================================================================
+# NexaForge (.gitignore) — Apache-2.0
+# Note:Tracked project coordination manifests in `.nexaforge/*.json` and
+# `.nexaforge/*.md` MUST remain committed; runtime SQLite state, tokens, and
+# isolated Git worktrees inside `.nexaforge/` MUST NEVER be committed.
+# ==============================================================================
+
+# Node / pnpm / TypeScript build outputs
+node_modules/
+.pnpm-store/
+dist/
+dist-release/
+build/
+out/
+.next/
+.turbo/
+*.tsbuildinfo
+
+# Coverage, mutation, and Playwright test artifacts
+coverage/
+.nyc_output/
+reports/stryker/
+playwright-report/
+test-results/
+blob-report/
+
+# NexaForge local runtime state, ephemeral tokens, artifacts & Git worktrees
+.nexaforge/state/
+.nexaforge/runtime/
+.nexaforge/worktrees/
+.nexaforge/artifacts/
+.nexaforge/logs/
+.nexaforge/cache/
+*.db
+*.db-shm
+*.db-wal
+*.db.bak.*
+session.token
+
+# Tauri 2 / Rust build outputs (when optional cargo toolchain is installed)
+apps/desktop/src-tauri/target/
+apps/desktop/src-tauri/WixTools/
+
+# Secrets & local environment overrides (NEVER commit credentials)
+.env
+.env.*
+!.env.example
+# Intentional FAKE canary secret used by the S8 / no-leak acceptance oracle (tests/acceptance-e2e).
+# It must be tracked so fresh clones and CI exercise the secret-redaction assertions.
+!examples/sample-buggy-repo/fixtures/.env.canary
+*.pem
+*.key
+*.p12
+*.pfx
+
+# OS & Editor noise
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.log
+npm-debug.log*
+pnpm-debug.log*

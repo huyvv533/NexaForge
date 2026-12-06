@@ -1,0 +1,67 @@
+// SPDX-License-Identifier: Apache-2.0
+export {
+  MEMORY_SUBTOPICS,
+  MemoryExportBundleSchema,
+  SUBTOPIC_TO_CATEGORY,
+  type AnyMemoryCategory,
+  type CompressMemoryContextInput,
+  type CompressedMemoryContext,
+  type CompressedMemoryItem,
+  type CreateHandoffPackageInput,
+  type DeleteMemoryOptions,
+  type DeleteMemoryResult,
+  type ExportMemoryOptions,
+  type ForgeMemoryManagerOptions,
+  type HandoffManagerOptions,
+  type HandoffPriorFailureInput,
+  type HandoffPromptFormatter,
+  type HandoffRelevantMemoryInput,
+  type HandoffUpstreamSummaryInput,
+  type ImportMemoryOptions,
+  type ImportMemoryResult,
+  type ListHandoffsFilter,
+  type MemoryExportBundle,
+  type MemoryExportResult,
+  type MemorySearchHit,
+  type MemorySubtopic,
+  type MemoryWriteResult,
+  type QueryMemoryFilter,
+  type SearchMemoryInput,
+  type SecretHandlingPolicy,
+  type UpsertMemoryInput,
+} from './types.js';
+
+export {
+  buildDeterministicSummary,
+  computeBundleSha256,
+  computeMemoryContentSha256,
+  estimateTokens,
+  formatCriterionLine,
+  formatHandoffPromptSection,
+  isMemorySubtopic,
+  resolveMemoryCategory,
+  sanitizeFts5Query,
+} from './utils.js';
+
+export {
+  ForgeMemoryManager,
+  compressMemoryContext,
+  createMemoryManager,
+  deleteMemory,
+  exportMemory,
+  getMemoryById,
+  getMemoryHistory,
+  importMemory,
+  queryMemory,
+  searchMemory,
+  upsertMemory,
+} from './memory-manager.js';
+
+export {
+  HandoffManager,
+  createHandoffManager,
+  createHandoffPackage,
+  getHandoffPackage,
+  listHandoffsByRun,
+  listHandoffsByTask,
+} from './handoff-manager.js';

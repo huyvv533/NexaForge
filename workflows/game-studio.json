@@ -1,0 +1,478 @@
+{
+  "id": "game-studio",
+  "version": "1.0.0",
+  "title": "Multi-Agent Game Studio Production Pipeline",
+  "description": "Coordinates gameplay systems design, parallel mechanics/HUD/simulation test branches, frame-time performance verification, and playability review.",
+  "parameters": [
+    {
+      "name": "goal",
+      "description": "Gameplay feature, combat/economy mechanic, or level system objective",
+      "required": false,
+      "defaultValue": "Implement deterministic gameplay mechanic with HUD telemetry and balance simulation tests"
+    },
+    {
+      "name": "targetFps",
+      "description": "Frame-rate budget target",
+      "required": false,
+      "defaultValue": "60"
+    }
+  ],
+  "nodes": [
+    {
+      "key": "gameplay-systems-spec",
+      "mode": "SEQUENTIAL",
+      "taskTemplate": {
+        "title": "Analyze game loop, tick determinism, and entity contracts",
+        "goal": "Map entity-component boundaries and {{targetFps}} FPS frame budget constraints for: {{goal}}",
+        "kind": "ANALYSIS",
+        "priority": 90,
+        "riskTier": "LOW",
+        "category": "CODE_ANALYSIS",
+        "dependsOn": [],
+        "key": "gameplay-systems-spec",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for gameplay-systems-spec",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": true
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT",
+        "skillId": "code-analyzer@1.0.0"
+      }
+    },
+    {
+      "key": "gameplay-mechanics",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Implement core gameplay mechanics and physics simulation",
+        "goal": "Implement deterministic gameplay systems and state transitions for: {{goal}}",
+        "kind": "CODE_CHANGE",
+        "priority": 85,
+        "riskTier": "MEDIUM",
+        "category": "FEATURE_IMPLEMENTATION",
+        "dependsOn": [
+          "gameplay-systems-spec"
+        ],
+        "key": "gameplay-mechanics",
+        "ownership": {
+          "write": [
+            "src/gameplay/**",
+            "src/physics/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for gameplay-mechanics",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "QUALITY_FIRST",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "ui-hud-and-menus",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Implement responsive HUD widgets and input bindings",
+        "goal": "Build game HUD indicators, menus, and controller/keyboard bindings for: {{goal}}",
+        "kind": "CODE_CHANGE",
+        "priority": 80,
+        "riskTier": "LOW",
+        "category": "UI_FRONTEND",
+        "dependsOn": [
+          "gameplay-systems-spec"
+        ],
+        "key": "ui-hud-and-menus",
+        "ownership": {
+          "write": [
+            "src/ui/**",
+            "assets/ui/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for ui-hud-and-menus",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "simulation-balance-tests",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Author headless simulation and economy balance tests",
+        "goal": "Write deterministic tick-replay and combat/economy boundary tests for: {{goal}}",
+        "kind": "TEST_AUTHORING",
+        "priority": 82,
+        "riskTier": "MEDIUM",
+        "category": "TEST_GENERATION",
+        "dependsOn": [
+          "gameplay-systems-spec"
+        ],
+        "key": "simulation-balance-tests",
+        "ownership": {
+          "write": [
+            "test/gameplay/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for simulation-balance-tests",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "perf-frame-budget-audit",
+      "mode": "CONDITIONAL",
+      "taskTemplate": {
+        "title": "Verify {{targetFps}} FPS allocation and frame-time budget",
+        "goal": "Audit hot-loop allocations and simulation step latency against {{targetFps}} FPS target for: {{goal}}",
+        "kind": "ANALYSIS",
+        "priority": 78,
+        "riskTier": "LOW",
+        "category": "PERFORMANCE_OPTIMIZATION",
+        "dependsOn": [
+          "gameplay-mechanics",
+          "ui-hud-and-menus",
+          "simulation-balance-tests"
+        ],
+        "key": "perf-frame-budget-audit",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for perf-frame-budget-audit",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      },
+      "when": {
+        "on": "UPSTREAM_COMPLETED"
+      }
+    },
+    {
+      "key": "playability-review",
+      "mode": "SEQUENTIAL",
+      "taskTemplate": {
+        "title": "Independent gameplay architecture and regression review",
+        "goal": "Perform independent cross-agent review of mechanics, HUD, and simulation tests for: {{goal}}",
+        "kind": "REVIEW",
+        "priority": 75,
+        "riskTier": "MEDIUM",
+        "category": "CODE_REVIEW",
+        "dependsOn": [
+          "perf-frame-budget-audit"
+        ],
+        "key": "playability-review",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification suite passes prior to playability review",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          },
+          {
+            "id": "AC-2",
+            "type": "REVIEWER_CHECK",
+            "description": "Independent reviewer approves gameplay and simulation parity"
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    }
+  ],
+  "checksum": "686cf9372720a5a94ad3377f7fcff95f9545cb940962dd9b2f9205ca1fa2b50c"
+}

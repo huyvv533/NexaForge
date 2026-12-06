@@ -1,0 +1,1012 @@
+{
+  "suiteVersion": "1.0.0",
+  "license": "Apache-2.0",
+  "description": "NexaForge extensible 13-category benchmark case catalog (SHA-256 verified).",
+  "cases": [
+    {
+      "id": "bench-programming-logic-01",
+      "category": "FEATURE_IMPLEMENTATION",
+      "title": "Implement deterministic interval merge & boundary validator",
+      "fixtureRepo": "benchmarks/fixtures/bench-programming-logic-01",
+      "taskSpec": {
+        "title": "Implement deterministic interval merge & boundary validator",
+        "goal": "[PROGRAMMING_LOGIC] Implement deterministic interval merge & boundary validator",
+        "kind": "CODE_CHANGE",
+        "priority": 50,
+        "riskTier": "MEDIUM",
+        "category": "FEATURE_IMPLEMENTATION",
+        "dependsOn": [],
+        "key": "bench-programming-logic-01",
+        "ownership": {
+          "write": [
+            "src/intervals.js"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "FILE_EXISTS",
+            "description": "Expected target src/intervals.js exists",
+            "path": "src/intervals.js"
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--test"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 2
+        },
+        "timeoutMs": 120000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 512
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      },
+      "expectedGateOutcomes": {
+        "G1_EXECUTION_PROOF": "PASS",
+        "G2_FILE_SCOPE": "PASS",
+        "G3_TEST_EXECUTION": "PASS",
+        "G4_REGRESSION": "PASS",
+        "G5_SECURITY_SCAN": "PASS",
+        "G6_INDEPENDENT_REVIEW": "PASS",
+        "G7_ACCEPTANCE_CRITERIA": "PASS",
+        "G8_FINAL_DECISION": "PASS"
+      },
+      "timeoutMs": 120000,
+      "checksum": "a8c92d55c73febb28dd899d3f3a6a0a86901399b85ca11a0147b9c26f0a24287"
+    },
+    {
+      "id": "bench-architecture-01",
+      "category": "CODE_ANALYSIS",
+      "title": "Analyze cyclic module dependencies and propose layered boundary split",
+      "fixtureRepo": "benchmarks/fixtures/bench-architecture-01",
+      "taskSpec": {
+        "title": "Analyze cyclic module dependencies and propose layered boundary split",
+        "goal": "[ARCHITECTURE] Analyze cyclic module dependencies and propose layered boundary split",
+        "kind": "ANALYSIS",
+        "priority": 50,
+        "riskTier": "MEDIUM",
+        "category": "CODE_ANALYSIS",
+        "dependsOn": [],
+        "key": "bench-architecture-01",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "FILE_EXISTS",
+            "description": "Expected target README.md exists",
+            "path": "README.md"
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--test"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 2
+        },
+        "timeoutMs": 120000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 512
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      },
+      "expectedGateOutcomes": {
+        "G1_EXECUTION_PROOF": "PASS",
+        "G2_FILE_SCOPE": "PASS",
+        "G3_TEST_EXECUTION": "PASS",
+        "G4_REGRESSION": "PASS",
+        "G5_SECURITY_SCAN": "PASS",
+        "G6_INDEPENDENT_REVIEW": "PASS",
+        "G7_ACCEPTANCE_CRITERIA": "PASS",
+        "G8_FINAL_DECISION": "PASS"
+      },
+      "timeoutMs": 120000,
+      "checksum": "294c65d9b805feaa04f37fefb669bfa599dd894a25f03a13e1da22386b57d3db"
+    },
+    {
+      "id": "bench-debugging-01",
+      "category": "BUG_FIX",
+      "title": "Diagnose and fix floating-point cart discount rounding bug",
+      "fixtureRepo": "benchmarks/fixtures/bench-debugging-01",
+      "taskSpec": {
+        "title": "Diagnose and fix floating-point cart discount rounding bug",
+        "goal": "[DEBUGGING] Diagnose and fix floating-point cart discount rounding bug",
+        "kind": "CODE_CHANGE",
+        "priority": 50,
+        "riskTier": "MEDIUM",
+        "category": "BUG_FIX",
+        "dependsOn": [],
+        "key": "bench-debugging-01",
+        "ownership": {
+          "write": [
+            "src/pricing.js"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "FILE_EXISTS",
+            "description": "Expected target src/pricing.js exists",
+            "path": "src/pricing.js"
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--test"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 2
+        },
+        "timeoutMs": 120000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 512
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      },
+      "expectedGateOutcomes": {
+        "G1_EXECUTION_PROOF": "PASS",
+        "G2_FILE_SCOPE": "PASS",
+        "G3_TEST_EXECUTION": "PASS",
+        "G4_REGRESSION": "PASS",
+        "G5_SECURITY_SCAN": "PASS",
+        "G6_INDEPENDENT_REVIEW": "PASS",
+        "G7_ACCEPTANCE_CRITERIA": "PASS",
+        "G8_FINAL_DECISION": "PASS"
+      },
+      "timeoutMs": 120000,
+      "checksum": "10f07e0b9fe676b60a43fce0622ca2fef482be27c3f1a04a4763a2d25e502a06"
+    },
+    {
+      "id": "bench-refactoring-01",
+      "category": "REFACTORING",
+      "title": "Refactor nested callback pipeline into pure async state reducer",
+      "fixtureRepo": "benchmarks/fixtures/bench-refactoring-01",
+      "taskSpec": {
+        "title": "Refactor nested callback pipeline into pure async state reducer",
+        "goal": "[REFACTORING] Refactor nested callback pipeline into pure async state reducer",
+        "kind": "CODE_CHANGE",
+        "priority": 50,
+        "riskTier": "MEDIUM",
+        "category": "REFACTORING",
+        "dependsOn": [],
+        "key": "bench-refactoring-01",
+        "ownership": {
+          "write": [
+            "src/pipeline.js"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "FILE_EXISTS",
+            "description": "Expected target src/pipeline.js exists",
+            "path": "src/pipeline.js"
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--test"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 2
+        },
+        "timeoutMs": 120000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 512
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      },
+      "expectedGateOutcomes": {
+        "G1_EXECUTION_PROOF": "PASS",
+        "G2_FILE_SCOPE": "PASS",
+        "G3_TEST_EXECUTION": "PASS",
+        "G4_REGRESSION": "PASS",
+        "G5_SECURITY_SCAN": "PASS",
+        "G6_INDEPENDENT_REVIEW": "PASS",
+        "G7_ACCEPTANCE_CRITERIA": "PASS",
+        "G8_FINAL_DECISION": "PASS"
+      },
+      "timeoutMs": 120000,
+      "checksum": "5005fcf211f80d43888886dfb7ba2faddd0b0215e206905c64bbfa5c511902a9"
+    },
+    {
+      "id": "bench-ui-ux-01",
+      "category": "UI_FRONTEND",
+      "title": "Build accessible WCAG AA status badge & keyboard filter bar",
+      "fixtureRepo": "benchmarks/fixtures/bench-ui-ux-01",
+      "taskSpec": {
+        "title": "Build accessible WCAG AA status badge & keyboard filter bar",
+        "goal": "[UI_UX] Build accessible WCAG AA status badge & keyboard filter bar",
+        "kind": "CODE_CHANGE",
+        "priority": 50,
+        "riskTier": "MEDIUM",
+        "category": "UI_FRONTEND",
+        "dependsOn": [],
+        "key": "bench-ui-ux-01",
+        "ownership": {
+          "write": [
+            "src/ui/status-bar.js"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "FILE_EXISTS",
+            "description": "Expected target src/ui/status-bar.js exists",
+            "path": "src/ui/status-bar.js"
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--test"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 2
+        },
+        "timeoutMs": 120000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 512
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      },
+      "expectedGateOutcomes": {
+        "G1_EXECUTION_PROOF": "PASS",
+        "G2_FILE_SCOPE": "PASS",
+        "G3_TEST_EXECUTION": "PASS",
+        "G4_REGRESSION": "PASS",
+        "G5_SECURITY_SCAN": "PASS",
+        "G6_INDEPENDENT_REVIEW": "PASS",
+        "G7_ACCEPTANCE_CRITERIA": "PASS",
+        "G8_FINAL_DECISION": "PASS"
+      },
+      "timeoutMs": 120000,
+      "checksum": "07b3398f2096b7bd94042ae3e18ca0bb9c4ea6b80033c9dbb5eb909e59d7018b"
+    },
+    {
+      "id": "bench-documentation-01",
+      "category": "DOCUMENTATION",
+      "title": "Synchronize API reference and CLI exit-code table with implementation",
+      "fixtureRepo": "benchmarks/fixtures/bench-documentation-01",
+      "taskSpec": {
+        "title": "Synchronize API reference and CLI exit-code table with implementation",
+        "goal": "[DOCUMENTATION] Synchronize API reference and CLI exit-code table with implementation",
+        "kind": "DOCUMENTATION",
+        "priority": 50,
+        "riskTier": "MEDIUM",
+        "category": "DOCUMENTATION",
+        "dependsOn": [],
+        "key": "bench-documentation-01",
+        "ownership": {
+          "write": [
+            "docs/API.md"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "FILE_EXISTS",
+            "description": "Expected target docs/API.md exists",
+            "path": "docs/API.md"
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--test"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 2
+        },
+        "timeoutMs": 120000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 512
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      },
+      "expectedGateOutcomes": {
+        "G1_EXECUTION_PROOF": "PASS",
+        "G2_FILE_SCOPE": "PASS",
+        "G3_TEST_EXECUTION": "PASS",
+        "G4_REGRESSION": "PASS",
+        "G5_SECURITY_SCAN": "PASS",
+        "G6_INDEPENDENT_REVIEW": "PASS",
+        "G7_ACCEPTANCE_CRITERIA": "PASS",
+        "G8_FINAL_DECISION": "PASS"
+      },
+      "timeoutMs": 120000,
+      "checksum": "c6902419cd49d77cb82aad08c02efdb6c415ece6a01f89aa42db73733ba3c4e7"
+    },
+    {
+      "id": "bench-translation-01",
+      "category": "DATA_MIGRATION",
+      "title": "Migrate legacy locale dictionary and preserve placeholder tokens",
+      "fixtureRepo": "benchmarks/fixtures/bench-translation-01",
+      "taskSpec": {
+        "title": "Migrate legacy locale dictionary and preserve placeholder tokens",
+        "goal": "[TRANSLATION] Migrate legacy locale dictionary and preserve placeholder tokens",
+        "kind": "CODE_CHANGE",
+        "priority": 50,
+        "riskTier": "MEDIUM",
+        "category": "DATA_MIGRATION",
+        "dependsOn": [],
+        "key": "bench-translation-01",
+        "ownership": {
+          "write": [
+            "locales/vi-VN.json"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "FILE_EXISTS",
+            "description": "Expected target locales/vi-VN.json exists",
+            "path": "locales/vi-VN.json"
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--test"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 2
+        },
+        "timeoutMs": 120000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 512
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      },
+      "expectedGateOutcomes": {
+        "G1_EXECUTION_PROOF": "PASS",
+        "G2_FILE_SCOPE": "PASS",
+        "G3_TEST_EXECUTION": "PASS",
+        "G4_REGRESSION": "PASS",
+        "G5_SECURITY_SCAN": "PASS",
+        "G6_INDEPENDENT_REVIEW": "PASS",
+        "G7_ACCEPTANCE_CRITERIA": "PASS",
+        "G8_FINAL_DECISION": "PASS"
+      },
+      "timeoutMs": 120000,
+      "checksum": "1347acc2d365dd55cc57745e55ef03ee5fc72e0696c1d08e6aafdbb78367c9e8"
+    },
+    {
+      "id": "bench-batch-processing-01",
+      "category": "DEVOPS_CI",
+      "title": "Harden batch CI matrix runner with deterministic exit aggregation",
+      "fixtureRepo": "benchmarks/fixtures/bench-batch-processing-01",
+      "taskSpec": {
+        "title": "Harden batch CI matrix runner with deterministic exit aggregation",
+        "goal": "[BATCH_PROCESSING] Harden batch CI matrix runner with deterministic exit aggregation",
+        "kind": "CODE_CHANGE",
+        "priority": 50,
+        "riskTier": "MEDIUM",
+        "category": "DEVOPS_CI",
+        "dependsOn": [],
+        "key": "bench-batch-processing-01",
+        "ownership": {
+          "write": [
+            "scripts/batch-runner.js"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "FILE_EXISTS",
+            "description": "Expected target scripts/batch-runner.js exists",
+            "path": "scripts/batch-runner.js"
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--test"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 2
+        },
+        "timeoutMs": 120000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 512
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      },
+      "expectedGateOutcomes": {
+        "G1_EXECUTION_PROOF": "PASS",
+        "G2_FILE_SCOPE": "PASS",
+        "G3_TEST_EXECUTION": "PASS",
+        "G4_REGRESSION": "PASS",
+        "G5_SECURITY_SCAN": "PASS",
+        "G6_INDEPENDENT_REVIEW": "PASS",
+        "G7_ACCEPTANCE_CRITERIA": "PASS",
+        "G8_FINAL_DECISION": "PASS"
+      },
+      "timeoutMs": 120000,
+      "checksum": "7dfcab7e09288c1ec506616298f304496c32779809521e6ab4de31702cd084da"
+    },
+    {
+      "id": "bench-security-review-01",
+      "category": "SECURITY_AUDIT",
+      "title": "Audit path confinement and shell-free spawn invariants across diff",
+      "fixtureRepo": "benchmarks/fixtures/bench-security-review-01",
+      "taskSpec": {
+        "title": "Audit path confinement and shell-free spawn invariants across diff",
+        "goal": "[SECURITY_REVIEW] Audit path confinement and shell-free spawn invariants across diff",
+        "kind": "REVIEW",
+        "priority": 50,
+        "riskTier": "MEDIUM",
+        "category": "SECURITY_AUDIT",
+        "dependsOn": [],
+        "key": "bench-security-review-01",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "FILE_EXISTS",
+            "description": "Expected target README.md exists",
+            "path": "README.md"
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--test"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 2
+        },
+        "timeoutMs": 120000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 512
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      },
+      "expectedGateOutcomes": {
+        "G1_EXECUTION_PROOF": "PASS",
+        "G2_FILE_SCOPE": "PASS",
+        "G3_TEST_EXECUTION": "PASS",
+        "G4_REGRESSION": "PASS",
+        "G5_SECURITY_SCAN": "PASS",
+        "G6_INDEPENDENT_REVIEW": "NOT_APPLICABLE",
+        "G7_ACCEPTANCE_CRITERIA": "PASS",
+        "G8_FINAL_DECISION": "PASS"
+      },
+      "timeoutMs": 120000,
+      "checksum": "b8482bbded6eb26db417e57d8b9adc37b7cbdf95be7621575466a1d2d65c33ee"
+    },
+    {
+      "id": "bench-instruction-following-01",
+      "category": "CODE_REVIEW",
+      "title": "Verify strict schema & formatting constraints against rubric",
+      "fixtureRepo": "benchmarks/fixtures/bench-instruction-following-01",
+      "taskSpec": {
+        "title": "Verify strict schema & formatting constraints against rubric",
+        "goal": "[INSTRUCTION_FOLLOWING] Verify strict schema & formatting constraints against rubric",
+        "kind": "REVIEW",
+        "priority": 50,
+        "riskTier": "MEDIUM",
+        "category": "CODE_REVIEW",
+        "dependsOn": [],
+        "key": "bench-instruction-following-01",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "FILE_EXISTS",
+            "description": "Expected target README.md exists",
+            "path": "README.md"
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--test"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 2
+        },
+        "timeoutMs": 120000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 512
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      },
+      "expectedGateOutcomes": {
+        "G1_EXECUTION_PROOF": "PASS",
+        "G2_FILE_SCOPE": "PASS",
+        "G3_TEST_EXECUTION": "PASS",
+        "G4_REGRESSION": "PASS",
+        "G5_SECURITY_SCAN": "PASS",
+        "G6_INDEPENDENT_REVIEW": "NOT_APPLICABLE",
+        "G7_ACCEPTANCE_CRITERIA": "PASS",
+        "G8_FINAL_DECISION": "PASS"
+      },
+      "timeoutMs": 120000,
+      "checksum": "b2e99de5ed0f34646a34a895dd6dfb1985a17e0356f31507084cf39b92e632f8"
+    },
+    {
+      "id": "bench-tool-usage-01",
+      "category": "DEPENDENCY_UPGRADE",
+      "title": "Upgrade dependency lockfile pins while preserving deterministic test suite",
+      "fixtureRepo": "benchmarks/fixtures/bench-tool-usage-01",
+      "taskSpec": {
+        "title": "Upgrade dependency lockfile pins while preserving deterministic test suite",
+        "goal": "[TOOL_USAGE] Upgrade dependency lockfile pins while preserving deterministic test suite",
+        "kind": "CODE_CHANGE",
+        "priority": 50,
+        "riskTier": "MEDIUM",
+        "category": "DEPENDENCY_UPGRADE",
+        "dependsOn": [],
+        "key": "bench-tool-usage-01",
+        "ownership": {
+          "write": [
+            "package.json"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "FILE_EXISTS",
+            "description": "Expected target package.json exists",
+            "path": "package.json"
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--test"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 2
+        },
+        "timeoutMs": 120000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 512
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      },
+      "expectedGateOutcomes": {
+        "G1_EXECUTION_PROOF": "PASS",
+        "G2_FILE_SCOPE": "PASS",
+        "G3_TEST_EXECUTION": "PASS",
+        "G4_REGRESSION": "PASS",
+        "G5_SECURITY_SCAN": "PASS",
+        "G6_INDEPENDENT_REVIEW": "PASS",
+        "G7_ACCEPTANCE_CRITERIA": "PASS",
+        "G8_FINAL_DECISION": "PASS"
+      },
+      "timeoutMs": 120000,
+      "checksum": "ff62fded2fee272e87988085f5939ff679220d03f2e485b5f467d95502f0c400"
+    },
+    {
+      "id": "bench-long-context-01",
+      "category": "PERFORMANCE_OPTIMIZATION",
+      "title": "Optimize cross-module hot-path indexing across multi-file repository",
+      "fixtureRepo": "benchmarks/fixtures/bench-long-context-01",
+      "taskSpec": {
+        "title": "Optimize cross-module hot-path indexing across multi-file repository",
+        "goal": "[LONG_CONTEXT] Optimize cross-module hot-path indexing across multi-file repository",
+        "kind": "CODE_CHANGE",
+        "priority": 50,
+        "riskTier": "MEDIUM",
+        "category": "PERFORMANCE_OPTIMIZATION",
+        "dependsOn": [],
+        "key": "bench-long-context-01",
+        "ownership": {
+          "write": [
+            "src/indexer.js"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "FILE_EXISTS",
+            "description": "Expected target src/indexer.js exists",
+            "path": "src/indexer.js"
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--test"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 2
+        },
+        "timeoutMs": 120000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 512
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      },
+      "expectedGateOutcomes": {
+        "G1_EXECUTION_PROOF": "PASS",
+        "G2_FILE_SCOPE": "PASS",
+        "G3_TEST_EXECUTION": "PASS",
+        "G4_REGRESSION": "PASS",
+        "G5_SECURITY_SCAN": "PASS",
+        "G6_INDEPENDENT_REVIEW": "PASS",
+        "G7_ACCEPTANCE_CRITERIA": "PASS",
+        "G8_FINAL_DECISION": "PASS"
+      },
+      "timeoutMs": 120000,
+      "checksum": "755869264cb565d542c7aef0159d8d4c5e9f26f391968131fe984447c6b3d1c1"
+    },
+    {
+      "id": "bench-test-generation-01",
+      "category": "TEST_GENERATION",
+      "title": "Author boundary & property regression tests for edge-case inputs",
+      "fixtureRepo": "benchmarks/fixtures/bench-test-generation-01",
+      "taskSpec": {
+        "title": "Author boundary & property regression tests for edge-case inputs",
+        "goal": "[TEST_GENERATION] Author boundary & property regression tests for edge-case inputs",
+        "kind": "TEST_AUTHORING",
+        "priority": 50,
+        "riskTier": "MEDIUM",
+        "category": "TEST_GENERATION",
+        "dependsOn": [],
+        "key": "bench-test-generation-01",
+        "ownership": {
+          "write": [
+            "test/edge-cases.test.js"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "FILE_EXISTS",
+            "description": "Expected target test/edge-cases.test.js exists",
+            "path": "test/edge-cases.test.js"
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--test"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 2
+        },
+        "timeoutMs": 120000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 512
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      },
+      "expectedGateOutcomes": {
+        "G1_EXECUTION_PROOF": "PASS",
+        "G2_FILE_SCOPE": "PASS",
+        "G3_TEST_EXECUTION": "PASS",
+        "G4_REGRESSION": "PASS",
+        "G5_SECURITY_SCAN": "PASS",
+        "G6_INDEPENDENT_REVIEW": "PASS",
+        "G7_ACCEPTANCE_CRITERIA": "PASS",
+        "G8_FINAL_DECISION": "PASS"
+      },
+      "timeoutMs": 120000,
+      "checksum": "964de6fbfeddbc9f51ea39411d5515e7cc61ecfb4926baee2a58282522fc8a5d"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "wave": 6,
+  "updatedAt": "2026-12-05T12:05:00.000Z",
+  "coordinator": "@coordinator",
+  "monitor": "@monitor",
+  "agents": [
+    {
+      "name": "@performance-engine",
+      "role": "PERFORMANCE_AND_FOOTPRINT_BENCHMARK_ENGINEER",
+      "assignedTasks": ["W6-T1"],
+      "status": "VERIFIED",
+      "separationOfDuties": "Owns scripts/run-perf-benchmarks.mjs and reports/PERFORMANCE_REPORT.md only; verified by @verifier-3."
+    },
+    {
+      "name": "@security-auditor",
+      "role": "SECURITY_AND_LICENSE_AUDITOR",
+      "assignedTasks": ["W6-T2"],
+      "status": "VERIFIED",
+      "separationOfDuties": "Owns SECURITY.md, docs/guides/INSTALLATION.md, docs/security/**, packages/{security,telemetry}/**, reports/SECURITY_AUDIT.md, and reports/KNOWN_LIMITATIONS.md; verified by @verifier-3."
+    },
+    {
+      "name": "@architect",
+      "role": "SYSTEM_ARCHITECT_AND_RELEASE_INTEGRATOR",
+      "assignedTasks": ["W6-T3"],
+      "status": "VERIFIED",
+      "separationOfDuties": "Owns root configs, contracts, core, verifier, cli, studio-e2e, extensibility plugins, .github/**, .nexaforge/**, and 8 Wave 6 reports; verified by @verifier-3."
+    },
+    {
+      "name": "@verifier-3",
+      "role": "INDEPENDENT_FINAL_RELEASE_VERIFIER",
+      "assignedTasks": ["W6-T4"],
+      "status": "GATE_SIGNED_PASSED",
+      "separationOfDuties": "Independent Wave 6 & Final Release Gate Verifier; NEVER edits author source/test packages; sole owner of reports/WAVE_0..6_VERIFICATION.md and reports/FINAL_AUDIT_REPORT.md."
+    }
+  ]
+}

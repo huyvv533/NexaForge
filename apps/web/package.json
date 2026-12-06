@@ -1,0 +1,27 @@
+{
+  "name": "@nexaforge/web",
+  "version": "0.4.0",
+  "description": "Forge Studio Web UI — Local-first engineering control plane for NexaForge multi-agent orchestration.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json --noEmit && vite build -c vite.config.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@nexaforge/contracts": "workspace:*",
+    "lucide-react": "^0.544.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

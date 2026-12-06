@@ -1,0 +1,31 @@
+{
+  "name": "@nexaforge/adapter-claude-code",
+  "version": "0.1.0",
+  "description": "Anthropic Claude Code CLI adapter (@nexaforge/adapter-claude-code) implementing the 10-method NexaForge AgentAdapter contract.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run adapters/claude-code"
+  },
+  "dependencies": {
+    "@nexaforge/contracts": "workspace:*",
+    "@nexaforge/sandbox": "workspace:*",
+    "@nexaforge/sdk": "workspace:*",
+    "@nexaforge/security": "workspace:*",
+    "@nexaforge/telemetry": "workspace:*"
+  }
+}

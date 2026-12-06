@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-05T11:22:00.000Z",
+  "enforcementRule": "Two concurrent workers MUST NEVER share overlapping write globs. Any edit outside declared ownership fails Gate 2 (G2_FILE_SCOPE -> E_SCOPE_VIOLATION).",
+  "wave6ActiveOwnership": {
+    "@architect": [
+      ".gitignore",
+      ".npmrc",
+      "LICENSE",
+      "package.json",
+      "pnpm-workspace.yaml",
+      "pnpm-lock.yaml",
+      "tsconfig.base.json",
+      "vitest.config.ts",
+      "ROADMAP.md",
+      "scripts/check-dep-graph.mjs",
+      "scripts/check-code-quality.mjs",
+      "docs/PRD.md",
+      "docs/ARCHITECTURE.md",
+      "docs/DATA_CONTRACTS.md",
+      "docs/adr/**",
+      "packages/contracts/**",
+      "packages/core/**",
+      "packages/verifier/**",
+      "apps/cli/**",
+      "examples/custom-adapter-plugin/**",
+      "examples/custom-workflow-plugin/**",
+      "tests/studio-e2e/**",
+      "tests/ecosystem-extensibility/**",
+      ".github/**",
+      ".nexaforge/**",
+      "reports/SWARM_EXECUTION_REPORT.md",
+      "reports/AGENT_CONTRIBUTION_REPORT.md",
+      "reports/ARCHITECTURE_REPORT.md",
+      "reports/IMPLEMENTATION_REPORT.md",
+      "reports/TEST_REPORT.md",
+      "reports/EVIDENCE_INDEX.md",
+      "reports/FEATURE_STATUS.md",
+      "reports/PROJECT_HANDOFF.md"
+    ],
+    "@security-auditor": [
+      "SECURITY.md",
+      "docs/guides/INSTALLATION.md",
+      "docs/security/**",
+      "packages/security/**",
+      "packages/telemetry/**",
+      "reports/SECURITY_AUDIT.md",
+      "reports/KNOWN_LIMITATIONS.md"
+    ],
+    "@performance-engine": [
+      "scripts/run-perf-benchmarks.mjs",
+      "reports/PERFORMANCE_REPORT.md"
+    ],
+    "@verifier-3": [
+      "reports/WAVE_0_VERIFICATION.md",
+      "reports/WAVE_1_VERIFICATION.md",
+      "reports/WAVE_2_VERIFICATION.md",
+      "reports/WAVE_3_VERIFICATION.md",
+      "reports/WAVE_4_VERIFICATION.md",
+      "reports/WAVE_5_VERIFICATION.md",
+      "reports/WAVE_6_VERIFICATION.md",
+      "reports/FINAL_AUDIT_REPORT.md"
+    ],
+    "@docs-engine": [
+      "README.md",
+      "README.vi.md",
+      "CONTRIBUTING.md",
+      "CODE_OF_CONDUCT.md",
+      "CHANGELOG.md",
+      "SUPPORT.md",
+      "THIRD_PARTY_NOTICES.md",
+      "docs/guides/ADAPTER_DEVELOPMENT.md",
+      "docs/guides/DEVELOPER_GUIDE.md",
+      "docs/guides/QUICKSTART.md",
+      "docs/guides/WORKFLOW_AND_SKILL_DEVELOPMENT.md"
+    ],
+    "@core-engine": [
+      "packages/event-bus/**",
+      "packages/database/**",
+      "packages/scheduler/**"
+    ],
+    "@workspace-engine": [
+      "packages/sandbox/**",
+      "packages/workspace/**"
+    ],
+    "@memory-engine": [
+      "packages/memory/**",
+      "packages/budget/**"
+    ],
+    "@skills-engine": [
+      "packages/skills/**",
+      "packages/workflows/**",
+      "skills/**",
+      "workflows/**"
+    ],
+    "@routing-engine": [
+      "packages/registry/**",
+      "packages/router/**",
+      "packages/benchmark/**",
+      "benchmarks/**"
+    ],
+    "@adapter-engine": [
+      "packages/sdk/**",
+      "adapters/mock/**",
+      "adapters/codex/**",
+      "adapters/antigravity/**",
+      "adapters/claude-code/**",
+      "adapters/gemini/**",
+      "adapters/opencode/**",
+      "adapters/cursor/**",
+      "adapters/ollama/**"
+    ],
+    "@frontend-engine": [
+      "apps/web/**"
+    ],
+    "@desktop-engine": [
+      "apps/desktop/**"
+    ],
+    "@qa-engine-2": [
+      "docs/testing/**",
+      "examples/sample-buggy-repo/**",
+      "tests/acceptance-e2e/**"
+    ],
+    "@researcher": [
+      "docs/research/**"
+    ]
+  }
+}

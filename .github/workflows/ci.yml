@@ -1,0 +1,127 @@
+# SPDX-License-Identifier: Apache-2.0
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  verify:
+    name: Verify (${{ matrix.os }} / Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+          - macos-latest
+        node:
+          - 24
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Enable Corepack and activate pnpm@9.15.9
+        shell: bash
+        run: |
+          corepack enable
+          corepack prepare pnpm@9.15.9 --activate
+          pnpm --version
+
+      - name: Resolve pnpm store directory
+        id: pnpm-store
+        shell: bash
+        run: |
+          echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache pnpm store
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: Install workspace dependencies (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Setup Chromium for Forge Studio Playwright E2E
+        id: setup-chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Validate GitHub workflows and governance templates
+        run: node .github/scripts/validate-github-configs.mjs
+
+      - name: Check architectural tier dependency graph
+        run: node scripts/check-dep-graph.mjs
+
+      - name: Check strict TypeScript code quality invariants
+        run: node scripts/check-code-quality.mjs
+
+      - name: Build all workspace packages
+        run: pnpm -r build
+
+      - name: Run strict workspace typecheck
+        run: pnpm -r typecheck
+
+      - name: Run unit, integration, adversarial, and Studio E2E suite with V8 coverage
+        env:
+          NEXAFORGE_E2E_CHROME_BIN: ${{ steps.setup-chrome.outputs.chrome-path }}
+        run: pnpm test:coverage
+
+      - name: Standalone Forge CLI & Desktop smoke check
+        shell: bash
+        run: |
+          node apps/cli/dist/bin.js doctor --json > "$RUNNER_TEMP/nexaforge-doctor.json"
+          node apps/cli/dist/bin.js workflows list --json > "$RUNNER_TEMP/nexaforge-workflows.json"
+          node apps/desktop/dist/bin.js --check-tauri --json > "$RUNNER_TEMP/nexaforge-desktop.json"
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import path from "node:path";
+            const tmp = process.env.RUNNER_TEMP;
+            const doctor = JSON.parse(fs.readFileSync(path.join(tmp, "nexaforge-doctor.json"), "utf8"));
+            const workflows = JSON.parse(fs.readFileSync(path.join(tmp, "nexaforge-workflows.json"), "utf8"));
+            const desktop = JSON.parse(fs.readFileSync(path.join(tmp, "nexaforge-desktop.json"), "utf8"));
+            if (doctor.ok !== true) {
+              throw new Error("Expected nexaforge doctor --json ok === true");
+            }
+            if (!Array.isArray(workflows.workflows) || workflows.workflows.length < 10) {
+              throw new Error("Expected >= 10 built-in workflows from nexaforge workflows list --json");
+            }
+            const secVal = desktop.data ? desktop.data.securityValidation : desktop.securityValidation;
+            if (!secVal || secVal.valid !== true) {
+              throw new Error("Expected desktop --check-tauri securityValidation.valid === true");
+            }
+            console.log(`CLI & Desktop smoke check OK (${doctor.platform}, workflows=${workflows.count})`);
+          '
+
+      - name: Upload V8 coverage summary artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-${{ matrix.os }}-node-${{ matrix.node }}
+          path: coverage/coverage-summary.json
+          if-no-files-found: ignore
+          retention-days: 14

@@ -1,0 +1,28 @@
+{
+  "name": "@nexaforge/sandbox",
+  "version": "0.1.0",
+  "description": "NexaForge T1 restricted process supervisor, cross-platform process-tree termination, elevation checks, and honest isolation metadata.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run packages/sandbox"
+  },
+  "dependencies": {
+    "@nexaforge/contracts": "workspace:*",
+    "@nexaforge/security": "workspace:*",
+    "@nexaforge/telemetry": "workspace:*"
+  }
+}

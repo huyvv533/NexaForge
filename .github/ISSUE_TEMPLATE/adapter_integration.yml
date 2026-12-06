@@ -1,0 +1,95 @@
+# SPDX-License-Identifier: Apache-2.0
+name: AI Agent Adapter Integration
+description: Propose or contribute an AgentAdapter integration (via @nexaforge/sdk) for an external AI coding CLI or local model runtime.
+title: "[Adapter]: "
+labels:
+  - adapter
+  - ecosystem
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        NexaForge supports **zero-Core-modification** external and built-in AI Coding Agent integrations via `@nexaforge/sdk`.
+        Every Adapter must obey strict process-boundary and honesty rules (`docs/research/LICENSE_REVIEW.md` & `SECURITY.md`):
+        - Spawn user-installed binaries via `shell: false` only (never bundle proprietary vendor binaries or scrape auth tokens).
+        - Report unsupported capabilities/telemetry honestly as `UNSUPPORTED` (never fabricate token counts or costs).
+        - Pass `defineAdapterConformanceSuite` from `@nexaforge/sdk/conformance`.
+
+  - type: input
+    id: agent_runtime_name
+    attributes:
+      label: Agent CLI / Runtime Name & Provider
+      description: Official product/project name, vendor, and public documentation URL.
+      placeholder: "Example: Aider CLI (Paul Gauthier) — https://aider.chat/docs/"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: integration_scope
+    attributes:
+      label: Proposed Integration Packaging
+      options:
+        - "Community / External npm Plugin using @nexaforge/sdk (No changes to @nexaforge/core)"
+        - "First-Party Workspace Package under adapters/<name> (@nexaforge/adapter-<name>)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: execution_transport
+    attributes:
+      label: Execution Transport & Protocol
+      options:
+        - "Local CLI Subprocess (stdin prompt + JSON / stream-json stdout, shell: false)"
+        - "Agent Client Protocol (ACP) over stdio"
+        - "Local Loopback HTTP API (127.0.0.1 only, e.g. local model server)"
+        - "External MCP Server Boundary (opt-in net:outbound)"
+    validations:
+      required: true
+
+  - type: input
+    id: upstream_license
+    attributes:
+      label: Upstream Tool License & Terms Boundary
+      description: SPDX license of the upstream CLI/SDK and confirmation that NexaForge interacts strictly across a subprocess/HTTP boundary without vendoring incompatible code.
+      placeholder: "Apache-2.0 CLI invoked via PATH discovery; zero vendored code."
+    validations:
+      required: true
+
+  - type: textarea
+    id: cli_discovery_and_flags
+    attributes:
+      label: Cross-Platform Binary Discovery & Invocation Flags
+      description: Document Windows (`win32Candidates`), Linux/macOS (`posixCandidates`), `--version` probe flags, non-interactive task flags, and quota/rate-limit exit patterns (`E_QUOTA_EXHAUSTED`).
+      placeholder: |
+        - win32Candidates: ["tool.exe", "tool.cmd"] (unwrapped safely via SC-CMD)
+        - posixCandidates: ["tool"]
+        - versionArgs: ["--version"]
+        - headless execution: ["exec", "--json"] (prompt passed via stdin)
+    validations:
+      required: true
+
+  - type: textarea
+    id: capability_honesty_matrix
+    attributes:
+      label: Honest Capability & Telemetry Provenance Matrix
+      description: Specify autonomous file edit support, structured JSON streaming, token/cost provenance (`REPORTED` vs `ESTIMATED` vs `UNSUPPORTED`), and `networkEgress` (`NONE` vs `PROVIDER_API`).
+      placeholder: |
+        - Autonomous repository edits: SUPPORTED
+        - Structured event stream: SUPPORTED (NDJSON)
+        - Usage / cost provenance: REPORTED (input/output tokens), UNSUPPORTED (USD cost)
+        - Network egress: PROVIDER_API
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: adapter_compliance_checks
+    attributes:
+      label: Adapter SDK & Security Compliance
+      options:
+        - label: Uses strictly documented public CLI flags/APIs — zero credential scraping, auth store reading, or quota bypasses.
+          required: true
+        - label: Can be implemented and verified with `defineAdapterConformanceSuite` without modifying `@nexaforge/core`.
+          required: true
+        - label: Complies with NexaForge's `Apache-2.0` clean-room and nominative trademark rules.
+          required: true

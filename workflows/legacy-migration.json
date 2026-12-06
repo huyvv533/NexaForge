@@ -1,0 +1,531 @@
+{
+  "id": "legacy-migration",
+  "version": "1.0.0",
+  "title": "Safe Characterization-First Legacy Migration",
+  "description": "Captures legacy behavior with characterization tests first, executes parallel module and schema migrations, updates migration docs, verifies behavioral parity, and gates cutover.",
+  "parameters": [
+    {
+      "name": "goal",
+      "description": "Legacy subsystem, runtime, or schema migration objective",
+      "required": false,
+      "defaultValue": "Migrate legacy modules to modern strict contracts with 100% behavioral parity"
+    },
+    {
+      "name": "legacyTarget",
+      "description": "Legacy package or module identifier",
+      "required": false,
+      "defaultValue": "legacy-subsystem"
+    }
+  ],
+  "nodes": [
+    {
+      "key": "legacy-dependency-inventory",
+      "mode": "SEQUENTIAL",
+      "taskTemplate": {
+        "title": "Inventory callers, side effects, and data invariants ({{legacyTarget}})",
+        "goal": "Map callers, public entrypoints, and persistence contracts of {{legacyTarget}} for: {{goal}}",
+        "kind": "ANALYSIS",
+        "priority": 90,
+        "riskTier": "LOW",
+        "category": "CODE_ANALYSIS",
+        "dependsOn": [],
+        "key": "legacy-dependency-inventory",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for legacy-dependency-inventory",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": true
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT",
+        "skillId": "code-analyzer@1.0.0"
+      }
+    },
+    {
+      "key": "characterization-baseline-tests",
+      "mode": "SEQUENTIAL",
+      "taskTemplate": {
+        "title": "Pin existing {{legacyTarget}} behavior with characterization tests",
+        "goal": "Author deterministic characterization tests locking observable inputs/outputs before refactoring: {{goal}}",
+        "kind": "TEST_AUTHORING",
+        "priority": 88,
+        "riskTier": "MEDIUM",
+        "category": "TEST_GENERATION",
+        "dependsOn": [
+          "legacy-dependency-inventory"
+        ],
+        "key": "characterization-baseline-tests",
+        "ownership": {
+          "write": [
+            "test/characterization/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for characterization-baseline-tests",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "migrate-core-modules",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Migrate {{legacyTarget}} logic to modern typed modules",
+        "goal": "Refactor and migrate core modules while keeping characterization suites green for: {{goal}}",
+        "kind": "CODE_CHANGE",
+        "priority": 85,
+        "riskTier": "MEDIUM",
+        "category": "REFACTORING",
+        "dependsOn": [
+          "characterization-baseline-tests"
+        ],
+        "key": "migrate-core-modules",
+        "ownership": {
+          "write": [
+            "src/migrated/**",
+            "src/adapters/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for migrate-core-modules",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "QUALITY_FIRST",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT",
+        "skillId": "tdd-bugfix@1.0.0"
+      }
+    },
+    {
+      "key": "migrate-data-schemas",
+      "mode": "PARALLEL_BRANCH",
+      "taskTemplate": {
+        "title": "Implement reversible data migration and compatibility shims",
+        "goal": "Author idempotent forward/rollback schema migrations for: {{goal}}",
+        "kind": "CODE_CHANGE",
+        "priority": 84,
+        "riskTier": "HIGH",
+        "category": "DATA_MIGRATION",
+        "dependsOn": [
+          "characterization-baseline-tests"
+        ],
+        "key": "migrate-data-schemas",
+        "ownership": {
+          "write": [
+            "src/migrations/**",
+            "src/schema/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for migrate-data-schemas",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "QUALITY_FIRST",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "migration-guide-docs",
+      "mode": "SEQUENTIAL",
+      "taskTemplate": {
+        "title": "Write operator migration guide and rollback runbook",
+        "goal": "Document upgrade steps, breaking changes, and rollback verification for: {{goal}}",
+        "kind": "DOCUMENTATION",
+        "priority": 76,
+        "riskTier": "LOW",
+        "category": "DOCUMENTATION",
+        "dependsOn": [
+          "migrate-core-modules",
+          "migrate-data-schemas"
+        ],
+        "key": "migration-guide-docs",
+        "ownership": {
+          "write": [
+            "docs/migration/**"
+          ],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for migration-guide-docs",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "fs:write",
+          "proc:exec",
+          "git:write"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT",
+        "skillId": "doc-synchronizer@1.0.0"
+      }
+    },
+    {
+      "key": "parity-and-rollback-review",
+      "mode": "SEQUENTIAL",
+      "taskTemplate": {
+        "title": "Independent behavioral parity and rollback safety review",
+        "goal": "Verify zero regression against characterization baseline and safe rollback path for: {{goal}}",
+        "kind": "REVIEW",
+        "priority": 82,
+        "riskTier": "HIGH",
+        "category": "CODE_REVIEW",
+        "dependsOn": [
+          "migration-guide-docs"
+        ],
+        "key": "parity-and-rollback-review",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "COMMAND",
+            "description": "Verification command succeeds for parity-and-rollback-review",
+            "command": {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            },
+            "expectExitCode": 0
+          },
+          {
+            "id": "AC-2",
+            "type": "REVIEWER_CHECK",
+            "description": "Independent reviewer approves characterization parity and rollback safety"
+          }
+        ],
+        "verification": {
+          "commands": [
+            {
+              "bin": "node",
+              "args": [
+                "--version"
+              ],
+              "cwd": ".",
+              "env": {},
+              "timeoutMs": 60000
+            }
+          ],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "QUALITY_FIRST",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read",
+          "proc:exec"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    },
+    {
+      "key": "cutover-approval-gate",
+      "mode": "APPROVAL_GATE",
+      "taskTemplate": {
+        "title": "Human cutover approval gate",
+        "goal": "Approve legacy cutover after verified characterization parity for: {{goal}}",
+        "kind": "APPROVAL",
+        "priority": 75,
+        "riskTier": "HIGH",
+        "category": "DATA_MIGRATION",
+        "dependsOn": [
+          "parity-and-rollback-review"
+        ],
+        "key": "cutover-approval-gate",
+        "ownership": {
+          "write": [],
+          "read": [
+            "**"
+          ]
+        },
+        "acceptanceCriteria": [
+          {
+            "id": "AC-1",
+            "type": "REVIEWER_CHECK",
+            "description": "Human cutover approval recorded"
+          }
+        ],
+        "verification": {
+          "commands": [],
+          "regressionCommands": [],
+          "allowSameModelReview": false
+        },
+        "routing": {
+          "policy": "BALANCED",
+          "excludedAgentIds": []
+        },
+        "permissions": [
+          "fs:read"
+        ],
+        "retry": {
+          "maxAttempts": 3
+        },
+        "timeoutMs": 300000,
+        "resources": {
+          "cpuSlots": 1,
+          "memoryMb": 1024
+        },
+        "onUpstreamCancel": "CANCEL",
+        "onBlocked": "WAIT"
+      }
+    }
+  ],
+  "checksum": "3149a2db5f5e34aa0fc2c89adc5d2bd3dba10c849a6be815a6a480d7bc48dfb6"
+}

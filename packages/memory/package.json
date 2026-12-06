@@ -1,0 +1,30 @@
+{
+  "name": "@nexaforge/memory",
+  "version": "0.1.0",
+  "description": "SQLite FTS5 structured project memory, monotonic versioning, deterministic token-budget compression, secret-free export/import, and HandoffManager for NexaForge.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run packages/memory"
+  },
+  "dependencies": {
+    "@nexaforge/contracts": "workspace:*",
+    "@nexaforge/database": "workspace:*",
+    "@nexaforge/event-bus": "workspace:*",
+    "@nexaforge/security": "workspace:*",
+    "@nexaforge/telemetry": "workspace:*"
+  }
+}

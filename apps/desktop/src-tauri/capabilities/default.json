@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schema.tauri.app/config/2/capability",
+  "identifier": "default",
+  "description": "Least-privilege core window permissions for NexaForge Studio. Zero shell-open, arbitrary process execution, or unrestricted filesystem capabilities.",
+  "local": true,
+  "windows": ["main"],
+  "permissions": [
+    "core:path:default",
+    "core:event:default",
+    "core:window:default",
+    "core:window:allow-close",
+    "core:window:allow-minimize",
+    "core:window:allow-toggle-maximize",
+    "core:window:allow-set-title",
+    "core:window:allow-set-focus",
+    "core:webview:default",
+    "core:app:default"
+  ]
+}

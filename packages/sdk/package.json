@@ -1,0 +1,34 @@
+{
+  "name": "@nexaforge/sdk",
+  "version": "0.1.0",
+  "description": "Unified 10-method AgentAdapter SDK, capability & artifact helpers, AdapterRegistry, host CLI prober, and Vitest conformance suite for NexaForge.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./conformance": {
+      "types": "./dist/conformance.d.ts",
+      "import": "./dist/conformance.js",
+      "default": "./dist/conformance.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run packages/sdk"
+  },
+  "dependencies": {
+    "@nexaforge/contracts": "workspace:*",
+    "@nexaforge/security": "workspace:*",
+    "@nexaforge/telemetry": "workspace:*"
+  }
+}

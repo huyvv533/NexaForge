@@ -1,0 +1,46 @@
+{
+  "name": "@nexaforge/core",
+  "version": "0.3.0",
+  "description": "Deterministic control-plane orchestrator, task decomposer, non-destructive landing engine, intelligence/budget/skills integration, loopback Studio HTTP+SSE server, and tamper-evident audit exporter for NexaForge.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@nexaforge/adapter-antigravity": "workspace:*",
+    "@nexaforge/adapter-codex": "workspace:*",
+    "@nexaforge/adapter-mock": "workspace:*",
+    "@nexaforge/benchmark": "workspace:*",
+    "@nexaforge/budget": "workspace:*",
+    "@nexaforge/contracts": "workspace:*",
+    "@nexaforge/database": "workspace:*",
+    "@nexaforge/event-bus": "workspace:*",
+    "@nexaforge/memory": "workspace:*",
+    "@nexaforge/registry": "workspace:*",
+    "@nexaforge/router": "workspace:*",
+    "@nexaforge/sandbox": "workspace:*",
+    "@nexaforge/scheduler": "workspace:*",
+    "@nexaforge/sdk": "workspace:*",
+    "@nexaforge/security": "workspace:*",
+    "@nexaforge/skills": "workspace:*",
+    "@nexaforge/telemetry": "workspace:*",
+    "@nexaforge/verifier": "workspace:*",
+    "@nexaforge/workflows": "workspace:*",
+    "@nexaforge/workspace": "workspace:*",
+    "zod": "^3.24.2"
+  }
+}

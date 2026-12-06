@@ -1,0 +1,31 @@
+{
+  "name": "@nexaforge/adapter-ollama",
+  "version": "0.1.0",
+  "description": "Local Ollama HTTP runtime adapter (@nexaforge/adapter-ollama) with NDJSON /api/chat streaming, AbortSignal cancellation, and honest autonomous_file_edit capability gating.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run adapters/ollama"
+  },
+  "dependencies": {
+    "@nexaforge/contracts": "workspace:*",
+    "@nexaforge/sandbox": "workspace:*",
+    "@nexaforge/sdk": "workspace:*",
+    "@nexaforge/security": "workspace:*",
+    "@nexaforge/telemetry": "workspace:*"
+  }
+}

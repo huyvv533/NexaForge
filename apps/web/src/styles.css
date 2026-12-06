@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --nf-bg-canvas: #f8fafc;
+  --nf-bg-surface: #ffffff;
+  --nf-bg-elevated: #ffffff;
+  --nf-bg-muted: #f1f5f9;
+  --nf-bg-subtle: #e2e8f0;
+  --nf-bg-glass: rgba(255, 255, 255, 0.88);
+  --nf-border: #e2e8f0;
+  --nf-border-strong: #cbd5e1;
+  --nf-ink-primary: #0f172a;
+  --nf-ink-secondary: #334155;
+  --nf-ink-muted: #64748b;
+  --nf-accent-azure: #0284c7;
+  --nf-accent-azure-soft: rgba(2, 132, 199, 0.1);
+  --nf-accent-azure-ink: #0369a1;
+  --nf-accent-amber: #d97706;
+  --nf-accent-amber-soft: rgba(245, 158, 11, 0.13);
+  --nf-accent-amber-ink: #b45309;
+  --nf-accent-emerald: #059669;
+  --nf-accent-emerald-soft: rgba(16, 185, 129, 0.12);
+  --nf-accent-emerald-ink: #047857;
+  --nf-accent-rose: #dc2626;
+  --nf-accent-rose-soft: rgba(220, 38, 38, 0.1);
+  --nf-accent-rose-ink: #b91c1c;
+  --nf-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --nf-shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+  --nf-shadow-modal: 0 24px 48px -12px rgba(15, 23, 42, 0.22);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --nf-bg-canvas: #090d16;
+  --nf-bg-surface: #0f172a;
+  --nf-bg-elevated: #131d33;
+  --nf-bg-muted: #162036;
+  --nf-bg-subtle: #1e293b;
+  --nf-bg-glass: rgba(15, 23, 42, 0.88);
+  --nf-border: #1e293b;
+  --nf-border-strong: #334155;
+  --nf-ink-primary: #f8fafc;
+  --nf-ink-secondary: #cbd5e1;
+  --nf-ink-muted: #94a3b8;
+  --nf-accent-azure: #38bdf8;
+  --nf-accent-azure-soft: rgba(56, 189, 248, 0.14);
+  --nf-accent-azure-ink: #7dd3fc;
+  --nf-accent-amber: #fbbf24;
+  --nf-accent-amber-soft: rgba(251, 191, 36, 0.15);
+  --nf-accent-amber-ink: #fcd34d;
+  --nf-accent-emerald: #34d399;
+  --nf-accent-emerald-soft: rgba(52, 211, 153, 0.14);
+  --nf-accent-emerald-ink: #6ee7b7;
+  --nf-accent-rose: #f87171;
+  --nf-accent-rose-soft: rgba(248, 113, 113, 0.15);
+  --nf-accent-rose-ink: #fca5a5;
+  --nf-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --nf-shadow-md: 0 10px 28px -6px rgba(0, 0, 0, 0.5);
+  --nf-shadow-modal: 0 28px 56px -12px rgba(0, 0, 0, 0.72);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--nf-bg-canvas);
+  color: var(--nf-ink-primary);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .nf-mono {
+    font-family: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .nf-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .nf-surface {
+    background-color: var(--nf-bg-surface);
+    border: 1px solid var(--nf-border);
+    box-shadow: var(--nf-shadow-sm);
+  }
+
+  .nf-surface-elevated {
+    background-color: var(--nf-bg-elevated);
+    border: 1px solid var(--nf-border-strong);
+    box-shadow: var(--nf-shadow-md);
+  }
+
+  .nf-glass-header {
+    background-color: var(--nf-bg-glass);
+    backdrop-filter: blur(16px) saturate(170%);
+    border-bottom: 1px solid var(--nf-border);
+  }
+
+  .nf-active-rail {
+    border-left: 3px solid var(--nf-accent-azure);
+    background-color: var(--nf-accent-azure-soft);
+    color: var(--nf-ink-primary);
+  }
+
+  .nf-input {
+    background-color: var(--nf-bg-surface);
+    border: 1px solid var(--nf-border-strong);
+    color: var(--nf-ink-primary);
+    border-radius: 0.5rem;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    transition: border-color 140ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nf-input:focus-visible,
+  .nf-focus-ring:focus-visible {
+    outline: 2px solid var(--nf-accent-azure);
+    outline-offset: 1px;
+  }
+
+  .nf-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    border-radius: 0.5rem;
+    padding: 0.425rem 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.2rem;
+    cursor: pointer;
+    border: 1px solid var(--nf-border-strong);
+    background-color: var(--nf-bg-surface);
+    color: var(--nf-ink-primary);
+    transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms cubic-bezier(0.22, 1, 0.36, 1), border-color 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nf-btn:hover:not(:disabled) {
+    background-color: var(--nf-bg-muted);
+  }
+
+  .nf-btn:disabled {
+    opacity: 0.52;
+    cursor: not-allowed;
+  }
+
+  .nf-btn-primary {
+    background-color: var(--nf-accent-azure);
+    border-color: var(--nf-accent-azure);
+    color: #ffffff;
+  }
+
+  [data-theme="dark"] .nf-btn-primary {
+    color: #090d16;
+    font-weight: 600;
+  }
+
+  .nf-btn-primary:hover:not(:disabled) {
+    filter: brightness(1.06);
+    background-color: var(--nf-accent-azure);
+  }
+
+  .nf-btn-emerald {
+    background-color: var(--nf-accent-emerald-soft);
+    border-color: var(--nf-accent-emerald);
+    color: var(--nf-accent-emerald-ink);
+  }
+
+  .nf-btn-amber {
+    background-color: var(--nf-accent-amber-soft);
+    border-color: var(--nf-accent-amber);
+    color: var(--nf-accent-amber-ink);
+  }
+
+  .nf-btn-rose {
+    background-color: var(--nf-accent-rose-soft);
+    border-color: var(--nf-accent-rose);
+    color: var(--nf-accent-rose-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
